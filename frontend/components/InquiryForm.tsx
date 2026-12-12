@@ -27,6 +27,7 @@ export default function InquiryForm({ initialServiceSlug, initialServiceName }: 
 
   const servicesList = [
     { slug: 'uae-corporate-tax', name: 'UAE Corporate Tax Advisory & Filing' },
+    { slug: 'e-invoicing-uae', name: 'UAE E-Invoicing Implementation' },
     { slug: 'uae-vat-compliance', name: 'UAE VAT Advisory & Return Filing' },
     { slug: 'excise-tax-advisory', name: 'Excise Tax Advisory & Compliance' },
     { slug: 'economic-substance-regulations', name: 'Economic Substance Regulations (ESR)' },

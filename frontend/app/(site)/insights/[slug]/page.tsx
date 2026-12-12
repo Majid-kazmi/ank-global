@@ -1,4 +1,5 @@
 import React from 'react';
+import ArticleBody from '@/components/ArticleBody';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -125,8 +126,8 @@ export default async function InsightDetailPage({ params }: InsightPageProps) {
       {/* Article Body */}
       <article className="max-w-3xl mx-auto px-4 sm:px-6">
         <ScrollReveal delay={0.15}>
-          <div className="prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-6 whitespace-pre-line font-light">
-            {article.content}
+          <div className="text-slate-700 text-base sm:text-lg leading-relaxed">
+            <ArticleBody content={article.content} />
           </div>
 
           {/* Tags */}

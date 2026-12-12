@@ -12,6 +12,45 @@ export const FALLBACK_SETTINGS = {
 
 export const FALLBACK_SERVICES = [
   {
+    id: 's0',
+    slug: 'e-invoicing-uae',
+    title: 'UAE E-Invoicing Implementation',
+    category: 'Tax Services',
+    shortDescription: 'End-to-end readiness for the UAE e-invoicing mandate: ASP selection, ERP integration and team training before your go-live date.',
+    fullDescription: 'The UAE is replacing PDF and paper invoices with a national e-invoicing system. Under Ministerial Decision No. 244 of 2025 (as amended by Ministerial Decision No. 66 of 2026), businesses with revenue of AED 50 million or more must go live on 1 January 2027. Businesses below AED 50 million must appoint an Accredited Service Provider (ASP) by 31 March 2027 and go live on 1 July 2027.\n\nANK Global manages the whole move for you: a readiness check of your invoicing data, help choosing and onboarding an accredited provider, connecting your accounting or ERP system, test runs and staff training, so your first e-invoice goes out correctly and on time.',
+    features: [
+      'E-Invoicing Readiness & Data Gap Assessment',
+      'Accredited Service Provider (ASP) Selection & Onboarding',
+      'ERP & Accounting System Integration (Zoho, Odoo, SAP, Tally)',
+      'Invoice Data Mapping, VAT Treatment & TRN Validation',
+      'Test Runs and Go-Live Support',
+      'Finance Team Training & Process Documentation'
+    ],
+    deliverables: [
+      'E-Invoicing Readiness Report with Your Deadline',
+      'ASP Comparison & Onboarding Plan',
+      'Tested System Integration',
+      'Go-Live Checklist & Team Training Session'
+    ],
+    faqs: [
+      {
+        question: 'When does e-invoicing become mandatory in the UAE?',
+        answer: 'Businesses with revenue of AED 50 million or more must implement e-invoicing by 1 January 2027. Businesses below AED 50 million must appoint an ASP by 31 March 2027 and implement by 1 July 2027. Government entities must implement by 1 October 2027.'
+      },
+      {
+        question: 'Is a PDF invoice sent by email still valid?',
+        answer: 'No. Once your go-live date arrives, B2B and B2G invoices must be issued in a structured electronic format and exchanged through an Accredited Service Provider, not as PDF or paper.'
+      },
+      {
+        question: 'What is the penalty for missing the deadline?',
+        answer: 'Under Cabinet Decision No. 173 of 2026, failing to implement e-invoicing on time carries a fine of AED 5,000 plus AED 5,000 for each month it continues, up to AED 50,000 in any 12-month period.'
+      }
+    ],
+    imageUrl: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
+    metaTitle: 'UAE E-Invoicing Implementation & ASP Onboarding | ANK Global Dubai',
+    metaDescription: 'Get ready for UAE e-invoicing. Deadlines 1 January 2027 (AED 50M+) and 1 July 2027. ASP selection, ERP integration and training by ANK Global.',
+  },
+  {
     id: 's1',
     slug: 'uae-corporate-tax',
     title: 'UAE Corporate Tax Advisory & Filing',
@@ -469,6 +508,49 @@ export const FALLBACK_SERVICES = [
 ];
 
 export const FALLBACK_ARTICLES = [
+  {
+    id: 'a0',
+    slug: 'uae-e-invoicing-mandatory-deadlines-2027',
+    title: 'UAE E-Invoicing Becomes Mandatory in 2027: Deadlines, Penalties and Next Steps',
+    excerpt: 'E-invoicing goes live on 1 January 2027 for businesses with revenue of AED 50M or more, and on 1 July 2027 for everyone else. Here is what changes and what to do now.',
+    content: `The UAE is moving from PDF and paper invoices to a national e-invoicing system run by the Ministry of Finance and the Federal Tax Authority (FTA). Ministerial Decisions No. 243 and No. 244 of 2025 set out who is covered and when. Ministerial Decision No. 66 of 2026 later changed one of the deadlines.
+
+### What is changing
+Invoices will no longer be sent as PDF files or on paper. Each invoice is created in a structured electronic format and exchanged through an **Accredited Service Provider (ASP)**. The ASP checks the invoice, delivers it to your customer's provider and reports the data to the FTA. The system follows the Peppol-based "5-corner" model.
+
+### Who must comply
+The system covers business-to-business (B2B) and business-to-government (B2G) transactions by persons doing business in the UAE. Business-to-consumer (B2C) invoices are not covered in the current phase.
+
+### Key deadlines
+- **Revenue of AED 50 million or more:** appoint an ASP by 30 October 2026 (now passed) and go live on **1 January 2027**.
+- **Revenue below AED 50 million:** appoint an ASP by **31 March 2027** and go live on **1 July 2027**.
+- **Government entities:** appoint an ASP by 31 March 2027 and go live on **1 October 2027**.
+
+A pilot with selected taxpayers started on 1 July 2026, and businesses may also join voluntarily before their deadline.
+
+### Penalties for non-compliance
+Under Cabinet Decision No. 173 of 2026, announced by the Ministry of Finance on 30 October 2026, failing to implement e-invoicing or appoint an ASP on time carries a fine of **AED 5,000**, plus AED 5,000 for each month the failure continues, up to **AED 50,000** in any 12-month period. Failing to issue or send an e-invoice or e-credit note on time costs AED 100 per document, up to AED 5,000 a month.
+
+### Five steps to take now
+1. **Confirm your revenue band.** It decides your deadline.
+2. **Review your invoice data:** customer TRNs, item descriptions and VAT treatment.
+3. **Choose an Accredited Service Provider** from the list published by the Ministry of Finance.
+4. **Connect your accounting or ERP system** (Zoho Books, Odoo, SAP, Tally and others) and test it.
+5. **Train your finance team** and send test invoices before go-live.
+
+### How ANK Global can help
+We handle the whole move: readiness check, ASP selection and onboarding, system integration and team training. Book a consultation to confirm your deadline and get a clear plan.
+
+_This article reflects the rules in force on 12 December 2026. Always check the latest Ministry of Finance and FTA guidance before acting._`,
+    category: 'Taxation Insights',
+    tags: ['E-Invoicing', 'FTA', 'VAT', 'Compliance Deadlines'],
+    coverImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
+    authorName: 'ANK Global Tax Team',
+    readTimeMinutes: 5,
+    publishedAt: '2026-12-12T00:00:00.000Z',
+    metaTitle: 'UAE E-Invoicing Deadlines 2027: Who, When & Penalties | ANK Global',
+    metaDescription: 'UAE e-invoicing is mandatory from 1 January 2027 (revenue AED 50M+) and 1 July 2027 (below AED 50M). Deadlines, AED 50,000 penalty cap and steps to prepare.',
+  },
   {
     id: 'a1',
     slug: 'how-the-uae-is-empowering-women-through-new-policies',

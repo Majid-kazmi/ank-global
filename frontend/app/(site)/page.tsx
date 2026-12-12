@@ -14,7 +14,7 @@ import {
   Landmark,
   Receipt,
   BookOpen,
-  LineChart,
+  CalendarClock,
   MapPin,
 } from 'lucide-react';
 import { getArticles } from '@/lib/api';
@@ -34,7 +34,14 @@ export const metadata: Metadata = {
  * Homepage service cards: short, even-length copy (research: leading UAE firms
  * show a title + one sentence on cards; detail lives on the service page).
  */
-const FEATURED_SERVICES = [
+const FEATURED_SERVICES: { slug: string; title: string; summary: string; icon: any; isNew?: boolean }[] = [
+  {
+    slug: 'e-invoicing-uae',
+    title: 'E-Invoicing',
+    summary: 'ASP onboarding, ERP integration and training before your 2027 go-live date.',
+    icon: Receipt,
+    isNew: true,
+  },
   {
     slug: 'uae-corporate-tax',
     title: 'Corporate Tax',
@@ -65,17 +72,11 @@ const FEATURED_SERVICES = [
     summary: 'Mainland and free zone licensing, visas and corporate bank accounts.',
     icon: Building2,
   },
-  {
-    slug: 'smart-sourcing',
-    title: 'Virtual CFO',
-    summary: 'Part-time CFO support, cash-flow planning and finance outsourcing.',
-    icon: LineChart,
-  },
 ];
 
 const CREDENTIALS = [
   { icon: ShieldCheck, label: 'FTA Registered', sub: 'Tax Agency' },
-  { icon: FileCheck2, label: '12 Services', sub: 'Tax & Audit' },
+  { icon: FileCheck2, label: '15 Services', sub: 'Tax & Audit' },
   { icon: Building2, label: 'Free Zones', sub: '& Mainland' },
   { icon: MapPin, label: 'Dubai Office', sub: 'Deira' },
 ];
@@ -150,15 +151,40 @@ function SectionHeading({
 
 export default async function HomePage() {
   const articlesData = await getArticles({ limit: 3 });
-  const articles = articlesData?.items || [];
+  const articles = (articlesData?.items || []).slice(0, 3);
 
   return (
     <div className="space-y-16 sm:space-y-24 lg:space-y-28 pb-16 sm:pb-24 overflow-hidden bg-slate-50">
       {/* 1. HERO SLIDER */}
       <HeroRevolutionSlider />
 
-      {/* 1b. CREDENTIALS STRIP (facts only, no invented numbers) */}
+      {/* 1a. E-INVOICING DEADLINE ALERT */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 !mt-6 sm:!mt-10">
+        <Link
+          href="/services/e-invoicing-uae"
+          className="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 rounded-2xl bg-[#090A0C] text-white px-5 py-4 sm:px-7 sm:py-5 border border-gold-400/30 shadow-lg relative overflow-hidden"
+        >
+          <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-crimson-600 to-gold-400" />
+          <div className="flex items-center gap-3 sm:gap-4 flex-1">
+            <div className="w-10 h-10 rounded-xl bg-crimson-600/15 border border-crimson-500/30 flex items-center justify-center shrink-0">
+              <CalendarClock className="w-5 h-5 text-gold-400" />
+            </div>
+            <div className="leading-snug">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-gold-400">E-Invoicing Deadline</p>
+              <p className="text-sm sm:text-base font-semibold mt-0.5">
+                Mandatory from 1 January 2027. SMEs must appoint an ASP by 31 March 2027.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center justify-center self-start sm:self-auto shrink-0 px-4 py-2.5 rounded-lg bg-crimson-600 group-hover:bg-crimson-500 text-xs font-bold uppercase tracking-wider transition-colors">
+            Get ready now
+            <ArrowRight className="w-3.5 h-3.5 ml-1.5 text-gold-300 group-hover:translate-x-0.5 transition-transform" />
+          </span>
+        </Link>
+      </section>
+
+      {/* 1b. CREDENTIALS STRIP (facts only, no invented numbers) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 !mt-4 sm:!mt-6">
         <ul className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
           {CREDENTIALS.map((c) => {
             const Icon = c.icon;
@@ -182,7 +208,7 @@ export default async function HomePage() {
             eyebrow="Our Services"
             title="Accounting, Tax & Audit Services"
             linkHref="/services"
-            linkText="View all 12 services"
+            linkText="View all 15 services"
           />
         </ScrollReveal>
 
@@ -193,10 +219,17 @@ export default async function HomePage() {
               <ScrollReveal key={service.slug} direction="up" delay={idx * 0.05}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group flex flex-col h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-400/50 transition-all"
+                  className={`group flex flex-col h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border shadow-sm hover:shadow-xl hover:border-gold-400/50 transition-all ${service.isNew ? 'border-gold-400/70 ring-1 ring-gold-400/30' : 'border-slate-200/90'}`}
                 >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-600 flex items-center justify-center group-hover:bg-crimson-600 group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <div className="flex items-start justify-between">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-600 flex items-center justify-center group-hover:bg-crimson-600 group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </div>
+                    {service.isNew && (
+                      <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#090A0C] bg-gold-400 px-2 py-0.5 rounded-full">
+                        New
+                      </span>
+                    )}
                   </div>
                   <h3 className="mt-3 sm:mt-5 text-[15px] sm:text-xl font-display font-bold text-[#090A0C] leading-snug group-hover:text-crimson-600 transition-colors">
                     {service.title}

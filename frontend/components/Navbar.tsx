@@ -189,6 +189,17 @@ export default function Navbar() {
                           <ul className="space-y-1 text-xs">
                             <li>
                               <Link
+                                href="/services/e-invoicing-uae"
+                                onClick={() => setServicesDropdown(false)}
+                                className="text-white hover:text-gold-400 py-1 px-2 rounded-md hover:bg-[#161722] transition-colors flex items-center justify-between gap-2 font-semibold"
+                                title="UAE E-Invoicing Implementation"
+                              >
+                                <span className="truncate">E-Invoicing (2027)</span>
+                                <span className="shrink-0 text-[9px] font-bold uppercase tracking-wider text-[#090A0C] bg-gold-400 px-1.5 py-px rounded">New</span>
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
                                 href="/services/uae-corporate-tax"
                                 onClick={() => setServicesDropdown(false)}
                                 className="text-slate-300 hover:text-gold-400 py-1 px-2 rounded-md hover:bg-[#161722] transition-colors block font-medium truncate"
@@ -522,7 +533,7 @@ export default function Navbar() {
                   onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                   className="w-full flex items-center justify-between p-3 text-xs font-bold text-gold-400 bg-[#161722]"
                 >
-                  <span>Services & Sub-Menus (14 Practices)</span>
+                  <span>Services & Sub-Menus (15 Practices)</span>
                   <ChevronDown className={`w-4 h-4 transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -532,6 +543,7 @@ export default function Navbar() {
                     <div className="pt-2 first:pt-0 space-y-1">
                       <span className="text-[10px] font-bold uppercase text-crimson-400 tracking-wider">Tax Services</span>
                       <div className="grid grid-cols-1 gap-1 pt-1">
+                        <Link href="/services/e-invoicing-uae" onClick={() => setMobileMenuOpen(false)} className="p-1.5 rounded hover:bg-[#1A1B28] text-white font-semibold flex items-center justify-between">UAE E-Invoicing (2027)<span className="text-[9px] font-bold uppercase tracking-wider text-[#090A0C] bg-gold-400 px-1.5 py-px rounded">New</span></Link>
                         <Link href="/services/uae-corporate-tax" onClick={() => setMobileMenuOpen(false)} className="p-1.5 rounded hover:bg-[#1A1B28] text-slate-300 block">UAE Corporate Tax (9%)</Link>
                         <Link href="/services/uae-vat-compliance" onClick={() => setMobileMenuOpen(false)} className="p-1.5 rounded hover:bg-[#1A1B28] text-slate-300 block">UAE VAT Compliance</Link>
                         <Link href="/services/excise-tax-advisory" onClick={() => setMobileMenuOpen(false)} className="p-1.5 rounded hover:bg-[#1A1B28] text-slate-300 block">Excise Tax Advisory</Link>

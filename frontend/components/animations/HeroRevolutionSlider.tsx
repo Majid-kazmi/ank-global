@@ -18,6 +18,7 @@ import {
   Award,
   Pause,
   Play,
+  Receipt,
 } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
@@ -44,6 +45,30 @@ interface SlideData {
 const slides: SlideData[] = [
   {
     id: 1,
+    tag: 'Mandatory from 1 January 2027 • Ministerial Decision No. 244',
+    tagIcon: Receipt,
+    headline: 'UAE E-Invoicing Is Mandatory From 2027',
+    highlightWord: 'E-Invoicing',
+    description:
+      'Revenue of AED 50M or more: go live on 1 January 2027. Below AED 50M: appoint an Accredited Service Provider by 31 March 2027 and go live on 1 July 2027. We handle ASP onboarding, ERP integration and training.',
+    metrics: [
+      { value: '1 Jan 2027', label: 'AED 50M+ Go-Live' },
+      { value: '31 Mar 2027', label: 'SME ASP Deadline' },
+      { value: '1 Jul 2027', label: 'SME Go-Live' },
+    ],
+    primaryCtaText: 'Get E-Invoicing Ready',
+    primaryCtaHref: '/services/e-invoicing-uae',
+    secondaryCtaText: 'Read the Deadline Guide',
+    secondaryCtaHref: '/insights/uae-e-invoicing-mandatory-deadlines-2027',
+    secondaryCtaIcon: FileCheck2,
+    bgImage:
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=85',
+    mobileKicker: 'Mandatory from 2027',
+    mobileHeadline: 'UAE E-Invoicing Deadlines Are Here',
+    mobileCtaText: 'Check Your Deadline',
+  },
+  {
+    id: 2,
     tag: 'FTA Certified Tax Agency • Federal Decree-Law No. 47',
     tagIcon: ShieldCheck,
     headline: 'Institutional Precision for UAE Corporate Tax',
@@ -67,7 +92,7 @@ const slides: SlideData[] = [
     mobileCtaText: 'Book Consultation',
   },
   {
-    id: 2,
+    id: 3,
     tag: 'Ministry Approved Auditors • ISA & IFRS Assurance',
     tagIcon: Award,
     headline: 'Independent Statutory Financial Audit',
@@ -91,7 +116,7 @@ const slides: SlideData[] = [
     mobileCtaText: 'Explore Audit',
   },
   {
-    id: 3,
+    id: 4,
     tag: 'Executive Governance • Strategic Financial Counsel',
     tagIcon: Layers,
     headline: 'Virtual CFO, Capital Advisory & Smart Sourcing',
@@ -115,7 +140,7 @@ const slides: SlideData[] = [
     mobileCtaText: 'Consult a CFO',
   },
   {
-    id: 4,
+    id: 5,
     tag: '100% Foreign Ownership • 40+ Free Zones & Mainland',
     tagIcon: Building2,
     headline: 'Turnkey UAE Company Setup & PRO Relations',
@@ -410,7 +435,7 @@ export default function HeroRevolutionSlider() {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-2 sm:py-2.5 gap-2 sm:gap-4">
             {/* 4-Column Compact Slide Tabs */}
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-3 flex-1">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-3 flex-1">
               {slides.map((s, idx) => {
                 const isActive = idx === current;
                 return (

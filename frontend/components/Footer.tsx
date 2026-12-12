@@ -134,6 +134,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
+                <Link href="/services/e-invoicing-uae" className="hover:text-gold-300 transition-colors">
+                  UAE E-Invoicing (2027)
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/uae-corporate-tax" className="hover:text-gold-300 transition-colors">
                   UAE Corporate Tax (9%)
                 </Link>
