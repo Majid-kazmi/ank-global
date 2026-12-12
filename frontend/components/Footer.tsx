@@ -100,7 +100,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto pt-12 pb-24 sm:py-16 px-5 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1: Company Profile with Authentic SVG Logo */}
           <div className="lg:col-span-2 space-y-4">
@@ -241,11 +241,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar with Back to Top */}
-        <div className="pt-12 mt-12 border-t border-navy-800/80 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 space-y-4 md:space-y-0">
-          <p>
+        <div className="pt-8 mt-10 sm:pt-12 sm:mt-12 border-t border-navy-800/80 flex flex-col lg:flex-row justify-between items-center gap-5 lg:gap-6 text-xs text-slate-400">
+          <p className="text-center lg:text-left leading-relaxed max-w-xs sm:max-w-none">
             © {new Date().getFullYear()} ANK Global Chartered Accountants and Advisors. All rights reserved.
           </p>
-          <div className="flex items-center space-x-6 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs">
             <Link href="/about" className="hover:text-gold-300 transition-colors">
               About ANK Global
             </Link>

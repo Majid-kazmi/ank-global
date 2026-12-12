@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import MobileCalculatorTab from '@/components/MobileCalculatorTab';
 import JsonLd from '@/components/JsonLd';
 import SmoothScrollProvider from '@/components/animations/SmoothScrollProvider';
 import ScrollProgressBar from '@/components/animations/ScrollProgressBar';
@@ -106,6 +107,7 @@ export default function RootLayout({
           <main className="flex-grow overflow-x-hidden">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <MobileCalculatorTab />
         </SmoothScrollProvider>
       </body>
     </html>

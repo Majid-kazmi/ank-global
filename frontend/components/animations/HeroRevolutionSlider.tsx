@@ -35,6 +35,10 @@ interface SlideData {
   secondaryCtaHref: string;
   secondaryCtaIcon: any;
   bgImage: string;
+  /** Short copy shown only on mobile (< 640px) */
+  mobileKicker: string;
+  mobileHeadline: string;
+  mobileCtaText: string;
 }
 
 const slides: SlideData[] = [
@@ -58,6 +62,9 @@ const slides: SlideData[] = [
     secondaryCtaIcon: Calculator,
     bgImage:
       'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=85',
+    mobileKicker: 'FTA Certified Tax Agency',
+    mobileHeadline: 'Expert UAE Corporate Tax',
+    mobileCtaText: 'Book Consultation',
   },
   {
     id: 2,
@@ -79,6 +86,9 @@ const slides: SlideData[] = [
     secondaryCtaIcon: FileCheck2,
     bgImage:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85',
+    mobileKicker: 'ISA & IFRS Assurance',
+    mobileHeadline: 'Trusted Statutory Audit',
+    mobileCtaText: 'Explore Audit',
   },
   {
     id: 3,
@@ -100,6 +110,9 @@ const slides: SlideData[] = [
     secondaryCtaIcon: TrendingUp,
     bgImage:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=85',
+    mobileKicker: 'Strategic Financial Counsel',
+    mobileHeadline: 'Your Virtual CFO Partner',
+    mobileCtaText: 'Consult a CFO',
   },
   {
     id: 4,
@@ -121,6 +134,9 @@ const slides: SlideData[] = [
     secondaryCtaIcon: ArrowRight,
     bgImage:
       'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1920&q=85',
+    mobileKicker: '100% Foreign Ownership',
+    mobileHeadline: 'UAE Company Setup, Simplified',
+    mobileCtaText: 'Start Your Setup',
   },
 ];
 
@@ -186,7 +202,7 @@ export default function HeroRevolutionSlider() {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full min-h-[500px] sm:min-h-[540px] md:min-h-[580px] lg:min-h-[620px] bg-[#090A0C] text-white overflow-hidden flex items-center select-none"
+      className="relative w-full h-[34svh] min-h-[240px] max-h-[300px] sm:h-auto sm:max-h-none sm:min-h-[540px] md:min-h-[580px] lg:min-h-[620px] bg-[#090A0C] text-white overflow-hidden flex items-end sm:items-center select-none"
     >
       {/* 1. CINEMATIC BACKGROUND IMAGERY WITH KEN BURNS ZOOM */}
       <AnimatePresence initial={false} custom={direction}>
@@ -236,7 +252,58 @@ export default function HeroRevolutionSlider() {
 
       {/* 2. LAYERED ANIMATED SLIDE CONTENT */}
       {/* Safe padding left & right (px-12 sm:px-16 lg:px-20) guarantees zero overlap with Left/Right arrow controls */}
-      <div className="max-w-7xl mx-auto px-12 sm:px-16 lg:px-20 w-full relative z-10 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-16">
+      {/* MOBILE (< 640px): compact, breathable — kicker, short headline, one CTA */}
+      <div className="sm:hidden w-full relative z-10 px-6 pb-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`m-content-${active.id}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-3"
+          >
+            <div className="inline-flex items-center gap-1.5 text-gold-400 text-[10px] font-bold uppercase tracking-[0.18em]">
+              <TagIcon className="w-3.5 h-3.5 text-crimson-500" />
+              <span>{active.mobileKicker}</span>
+            </div>
+            <h1 className="text-[26px] font-display font-extrabold text-white tracking-tight leading-[1.15] max-w-[17ch]">
+              {active.mobileHeadline.split(active.highlightWord)[0]}
+              <span className="text-gold-gradient">{active.highlightWord}</span>
+              {active.mobileHeadline.split(active.highlightWord)[1]}
+            </h1>
+            <Link
+              href={active.primaryCtaHref}
+              className="inline-flex items-center px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-crimson-600 active:bg-crimson-700 text-white shadow-lg shadow-crimson-900/40 border border-crimson-400/30"
+            >
+              {active.mobileCtaText}
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 text-gold-300" />
+            </Link>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* MOBILE slide dots (swipe also works) */}
+      <div className="sm:hidden absolute bottom-3 right-6 z-20 flex items-center gap-1.5">
+        {slides.map((s, idx) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => goToSlide(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+            className="p-1"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-300 ${
+                idx === current ? 'w-5 bg-gold-400' : 'w-1.5 bg-white/35'
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* DESKTOP / TABLET content */}
+      <div className="hidden sm:block max-w-7xl mx-auto px-12 sm:px-16 lg:px-20 w-full relative z-10 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-16">
         <div className="max-w-3xl space-y-4 sm:space-y-5">
           <AnimatePresence mode="wait">
             <motion.div
@@ -321,7 +388,7 @@ export default function HeroRevolutionSlider() {
         type="button"
         onClick={prevSlide}
         aria-label="Previous Slide"
-        className="absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#131418]/90 hover:bg-crimson-600 border border-white/20 hover:border-crimson-500 text-white flex items-center justify-center transition-all duration-200 shadow-2xl backdrop-blur-md active:scale-95 group focus:outline-none focus:ring-2 focus:ring-gold-400/50 hover:shadow-crimson-600/40"
+        className="hidden sm:flex absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#131418]/90 hover:bg-crimson-600 border border-white/20 hover:border-crimson-500 text-white items-center justify-center transition-all duration-200 shadow-2xl backdrop-blur-md active:scale-95 group focus:outline-none focus:ring-2 focus:ring-gold-400/50 hover:shadow-crimson-600/40"
         title="Previous slide"
       >
         <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 group-hover:-translate-x-0.5 transition-transform text-white" />
@@ -332,14 +399,14 @@ export default function HeroRevolutionSlider() {
         type="button"
         onClick={nextSlide}
         aria-label="Next Slide"
-        className="absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#131418]/90 hover:bg-crimson-600 border border-white/20 hover:border-crimson-500 text-white flex items-center justify-center transition-all duration-200 shadow-2xl backdrop-blur-md active:scale-95 group focus:outline-none focus:ring-2 focus:ring-gold-400/50 hover:shadow-crimson-600/40"
+        className="hidden sm:flex absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#131418]/90 hover:bg-crimson-600 border border-white/20 hover:border-crimson-500 text-white items-center justify-center transition-all duration-200 shadow-2xl backdrop-blur-md active:scale-95 group focus:outline-none focus:ring-2 focus:ring-gold-400/50 hover:shadow-crimson-600/40"
         title="Next slide"
       >
         <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-0.5 transition-transform text-white" />
       </button>
 
       {/* 4. BOTTOM INTERACTIVE THUMBNAIL TABS & PROGRESS TIMERS */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-[#090A0C]/90 backdrop-blur-xl">
+      <div className="hidden sm:block absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-[#090A0C]/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-2 sm:py-2.5 gap-2 sm:gap-4">
             {/* 4-Column Compact Slide Tabs */}
