@@ -284,7 +284,7 @@ export default function HeroRevolutionSlider() {
       </div>
 
       {/* MOBILE slide dots (swipe also works) */}
-      <div className="sm:hidden absolute bottom-3 right-6 z-20 flex items-center gap-1.5">
+      <div className="sm:hidden absolute bottom-3 right-12 z-20 flex items-center gap-1.5">
         {slides.map((s, idx) => (
           <button
             key={s.id}
