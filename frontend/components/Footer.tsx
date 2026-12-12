@@ -50,8 +50,8 @@ export default function Footer() {
       <div className="absolute bottom-0 left-10 w-96 h-96 bg-gold-400/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Newsletter & Pre-Footer Banner */}
-      <div className="border-b border-navy-800/80 bg-gradient-to-r from-navy-900/90 via-navy-950/90 to-navy-900/90 py-14 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="border-b border-navy-800/80 bg-gradient-to-r from-navy-900/90 via-navy-950/90 to-navy-900/90 py-10 sm:py-14 px-5 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center px-2.5 py-1 rounded text-xs uppercase font-bold tracking-widest text-gold-400 bg-gold-400/10 border border-gold-400/20 mb-2">
               <Award className="w-3.5 h-3.5 mr-1.5" />
@@ -61,7 +61,7 @@ export default function Footer() {
               Stay Ahead of UAE Corporate Tax & VAT Amendments
             </h3>
             <p className="text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
-              Receive authoritative Cabinet Decisions, FTA Public Clarifications, and strategic executive financial briefings curated by our Chartered Accountants.
+              Get Cabinet Decisions and FTA clarifications, explained by our Chartered Accountants.
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -101,15 +101,15 @@ export default function Footer() {
 
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto pt-12 pb-24 sm:py-16 px-5 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10">
           {/* Column 1: Company Profile with Authentic SVG Logo */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-2 space-y-4">
             <Link href="/" className="inline-block group">
               <AnkLogo variant="dark" className="h-9 sm:h-10 w-auto max-w-[200px]" priority />
             </Link>
 
-            <p className="text-xs text-slate-300 leading-relaxed pr-6 mt-2">
-              ANK Global is a premier management consultancy, statutory audit, and tax advisory firm based in Dubai, UAE. We empower enterprises from dynamic family businesses to multinational corporations with audit transparency, strategic Corporate Tax (9%) optimization, and sustainable capital growth.
+            <p className="text-sm text-slate-300 leading-relaxed sm:pr-6 mt-2">
+              ANK Global is a Dubai-based firm of Chartered Accountants providing audit, tax and advisory services to family businesses and multinational groups across the UAE.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-2">
@@ -206,7 +206,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Dubai Head Office & Contacts */}
-          <div className="space-y-3">
+          <div className="col-span-2 lg:col-span-1 space-y-3">
             <h4 className="text-xs uppercase font-bold tracking-wider text-slate-200">
               Dubai Head Office
             </h4>

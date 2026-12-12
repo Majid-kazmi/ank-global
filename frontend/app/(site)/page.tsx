@@ -5,16 +5,19 @@ import {
   ShieldCheck,
   CheckCircle,
   ArrowRight,
-  Calculator,
   Lock,
   TrendingUp,
-  Award,
   ChevronRight,
   Sparkles,
   Building2,
   FileCheck2,
+  Landmark,
+  Receipt,
+  BookOpen,
+  LineChart,
+  MapPin,
 } from 'lucide-react';
-import { getServices, getArticles } from '@/lib/api';
+import { getArticles } from '@/lib/api';
 import TaxCalculator from '@/components/TaxCalculator';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import CardHover from '@/components/animations/CardHover';
@@ -27,175 +30,238 @@ export const metadata: Metadata = {
     'Award-winning corporate advisory, FTA certified UAE Corporate Tax (9%) compliance, statutory audit assurance, and virtual CFO governance across Dubai and Free Zones.',
 };
 
-export default async function HomePage() {
-  const [services, articlesData] = await Promise.all([
-    getServices(),
-    getArticles({ limit: 3 }),
-  ]);
+/**
+ * Homepage service cards: short, even-length copy (research: leading UAE firms
+ * show a title + one sentence on cards; detail lives on the service page).
+ */
+const FEATURED_SERVICES = [
+  {
+    slug: 'uae-corporate-tax',
+    title: 'Corporate Tax',
+    summary: 'Registration, impact assessment and annual return filing under the 9% regime.',
+    icon: Landmark,
+  },
+  {
+    slug: 'uae-vat-compliance',
+    title: 'VAT Advisory',
+    summary: 'VAT registration, quarterly returns and health checks with the FTA.',
+    icon: Receipt,
+  },
+  {
+    slug: 'audit-and-assurance',
+    title: 'Statutory Audit',
+    summary: 'ISA-based audits accepted by free zone authorities, banks and regulators.',
+    icon: FileCheck2,
+  },
+  {
+    slug: 'accounting-and-bookkeeping',
+    title: 'Accounting & Bookkeeping',
+    summary: 'Monthly books, management reports and IFRS-ready financial statements.',
+    icon: BookOpen,
+  },
+  {
+    slug: 'company-setup-uae',
+    title: 'Company Setup',
+    summary: 'Mainland and free zone licensing, visas and corporate bank accounts.',
+    icon: Building2,
+  },
+  {
+    slug: 'smart-sourcing',
+    title: 'Virtual CFO',
+    summary: 'Part-time CFO support, cash-flow planning and finance outsourcing.',
+    icon: LineChart,
+  },
+];
 
+const CREDENTIALS = [
+  { icon: ShieldCheck, label: 'FTA Registered', sub: 'Tax Agency' },
+  { icon: FileCheck2, label: '12 Services', sub: 'Tax & Audit' },
+  { icon: Building2, label: 'Free Zones', sub: '& Mainland' },
+  { icon: MapPin, label: 'Dubai Office', sub: 'Deira' },
+];
+
+const PRINCIPLES = [
+  {
+    icon: ShieldCheck,
+    title: 'Integrity & objectivity',
+    text: 'Independent, unbiased reporting that banks and regulators trust.',
+    tone: 'bg-crimson-50 text-crimson-600 border-crimson-100',
+  },
+  {
+    icon: Lock,
+    title: 'Strict confidentiality',
+    text: 'Your records stay protected under NDA and UAE law.',
+    tone: 'bg-slate-100 text-slate-700 border-slate-200',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Flexible engagement',
+    text: 'Scopes tailored to start-ups, family offices and groups.',
+    tone: 'bg-gold-50 text-gold-700 border-gold-200',
+  },
+];
+
+function SectionHeading({
+  eyebrow,
+  title,
+  linkHref,
+  linkText,
+  center = false,
+  intro,
+}: {
+  eyebrow: string;
+  title: string;
+  linkHref?: string;
+  linkText?: string;
+  center?: boolean;
+  intro?: string;
+}) {
+  return (
+    <div
+      className={
+        center
+          ? 'text-center space-y-3 max-w-2xl mx-auto'
+          : 'flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4'
+      }
+    >
+      <div className="space-y-3">
+        <span className="inline-block text-[10px] uppercase font-bold tracking-widest text-crimson-600 bg-crimson-50 px-3 py-1 rounded-full border border-crimson-100">
+          {eyebrow}
+        </span>
+        <h2 className="text-[26px] leading-[1.2] sm:text-4xl font-display font-bold text-[#090A0C] tracking-tight">
+          {title}
+        </h2>
+        {intro && (
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{intro}</p>
+        )}
+      </div>
+      {linkHref && linkText && (
+        <Link
+          href={linkHref}
+          className="text-sm font-semibold text-crimson-700 hover:text-crimson-800 inline-flex items-center group shrink-0"
+        >
+          <span>{linkText}</span>
+          <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export default async function HomePage() {
+  const articlesData = await getArticles({ limit: 3 });
   const articles = articlesData?.items || [];
-  const featuredServices = services.slice(0, 6);
 
   return (
-    <div className="space-y-24 sm:space-y-28 pb-24 overflow-hidden bg-slate-50">
-      {/* 1. HERO EXTRAORDINARY MOTION SLIDER (Slider Revolution Style) */}
+    <div className="space-y-16 sm:space-y-24 lg:space-y-28 pb-16 sm:pb-24 overflow-hidden bg-slate-50">
+      {/* 1. HERO SLIDER */}
       <HeroRevolutionSlider />
 
-      {/* 2. CORE PRACTICE AREAS (Instituional Scope) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      {/* 1b. CREDENTIALS STRIP (facts only, no invented numbers) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 !mt-6 sm:!mt-10">
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          {CREDENTIALS.map((c) => {
+            const Icon = c.icon;
+            return (
+              <li key={c.label} className="bg-white flex items-center gap-3 px-4 py-3.5 sm:px-6 sm:py-5">
+                <Icon className="w-5 h-5 text-crimson-600 shrink-0" />
+                <div className="leading-tight">
+                  <p className="text-[13px] sm:text-sm font-bold text-[#090A0C]">{c.label}</p>
+                  <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">{c.sub}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* 2. CORE PRACTICE AREAS */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-7 sm:space-y-10">
         <ScrollReveal direction="up">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
-            <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-crimson-600 bg-crimson-50 px-3 py-1 rounded-full border border-crimson-100">
-                Core Advisory Spectrum
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#090A0C]">
-                Institutional Accounting, Tax & Audit Practices
-              </h2>
-            </div>
-            <Link
-              href="/services"
-              className="text-xs font-bold text-[#090A0C] hover:text-crimson-600 flex items-center transition-colors group"
-            >
-              <span>Explore all 12 services</span>
-              <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+          <SectionHeading
+            eyebrow="Our Services"
+            title="Accounting, Tax & Audit Services"
+            linkHref="/services"
+            linkText="View all 12 services"
+          />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredServices.map((service: any, idx: number) => (
-            <ScrollReveal key={service.slug} direction="up" delay={idx * 0.06}>
-              <CardHover className="h-full">
-                <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-gold-400/50 transition-all flex flex-col justify-between h-full group">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-3 py-1 rounded-full group-hover:bg-gold-50 group-hover:text-gold-800 transition-colors">
-                        {service.category}
-                      </span>
-                      <div className="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-crimson-600 group-hover:text-white transition-colors flex items-center justify-center text-slate-400">
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    <h3 className="text-xl font-display font-bold text-[#090A0C] group-hover:text-crimson-600 transition-colors leading-snug">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 font-light">
-                      {service.shortDescription}
-                    </p>
-
-                    <ul className="space-y-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
-                      {service.features.slice(0, 3).map((f: string, i: number) => (
-                        <li key={i} className="flex items-start">
-                          <CheckCircle className="w-3.5 h-3.5 text-gold-600 mr-2 shrink-0 mt-0.5" />
-                          <span className="line-clamp-1">{f}</span>
-                        </li>
-                      ))}
-                    </ul>
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          {FEATURED_SERVICES.map((service, idx) => {
+            const Icon = service.icon;
+            return (
+              <ScrollReveal key={service.slug} direction="up" delay={idx * 0.05}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="group flex flex-col h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-400/50 transition-all"
+                >
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-600 flex items-center justify-center group-hover:bg-crimson-600 group-hover:text-white transition-colors">
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-
-                  <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-xs font-bold text-[#090A0C] group-hover:text-crimson-600 transition-colors flex items-center"
-                    >
-                      <span>Full practice scope</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </Link>
-                    <Link
-                      href={`/book-consultation?service=${service.slug}`}
-                      className="text-[11px] text-slate-400 hover:text-[#090A0C] font-semibold"
-                    >
-                      Book Advice
-                    </Link>
-                  </div>
-                </div>
-              </CardHover>
-            </ScrollReveal>
-          ))}
+                  <h3 className="mt-3 sm:mt-5 text-[15px] sm:text-xl font-display font-bold text-[#090A0C] leading-snug group-hover:text-crimson-600 transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="hidden sm:block mt-2 text-sm text-slate-600 leading-relaxed">
+                    {service.summary}
+                  </p>
+                  <span className="mt-auto pt-3 sm:pt-5 inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 group-hover:text-crimson-600 transition-colors">
+                    Learn more
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. INTERACTIVE CORPORATE TAX & VAT ESTIMATOR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* 3. CORPORATE TAX & VAT ESTIMATOR */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-7 sm:space-y-10">
         <ScrollReveal direction="up">
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="text-[11px] uppercase font-bold tracking-widest text-crimson-600 bg-crimson-50 px-3.5 py-1 rounded-full border border-crimson-200">
-              Interactive Financial Estimator
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#090A0C] tracking-tight">
-              UAE Corporate Tax (9%) & VAT Estimator
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed font-light">
-              Under Federal Decree-Law No. 47 of 2022, taxable profit exceeding AED 375,000 is subject to 9% Corporate Tax. Calculate your estimated statutory liability and test Small Business Relief (<span className="font-semibold text-slate-900">AED 3M Revenue</span>) status.
-            </p>
-          </div>
+          <SectionHeading
+            center
+            eyebrow="Free Tax Calculator"
+            title="UAE Corporate Tax & VAT Estimator"
+            intro="Estimate your 9% Corporate Tax or 5% VAT in seconds, including Small Business Relief (revenue up to AED 3M)."
+          />
         </ScrollReveal>
 
         <TaxCalculator />
       </section>
 
-      {/* 4. WHY DUBAI ENTERPRISES ENTRUST THEIR GOVERNANCE TO ANK GLOBAL */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
+      {/* 4. WHY ANK GLOBAL */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5">
             <ScrollReveal direction="right">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-crimson-600 bg-crimson-50 px-3 py-1 rounded-full border border-crimson-100">
-                Institutional Principles
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#090A0C] leading-tight mt-2">
-                Why Dubai Enterprises Entrust Their Financial Governance to ANK Global
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light mt-3">
-                In an era of stringent UAE tax reforms and tightened audit criteria, accounting cannot merely be a retrospective compliance chore. ANK Global acts as an active strategic partner—safeguarding enterprise assets, avoiding punitive fines, and unlocking sustainable capital efficiency.
-              </p>
+              <div className="space-y-6">
+                <SectionHeading eyebrow="Why ANK Global" title="Why Dubai Businesses Choose ANK Global" />
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed -mt-2">
+                  We act as a strategic partner, not just a compliance provider: protecting your business from penalties and helping it grow.
+                </p>
 
-              <div className="space-y-4 pt-3">
-                <div className="flex items-start space-x-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center shrink-0 border border-crimson-100 shadow-sm">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-[#090A0C]">Uncompromising Integrity & Objectivity</h4>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed font-light">
-                      We strictly uphold international professional ethics, ensuring zero conflict of interest and unbiased audit reporting that satisfies global tier-1 banks and tax auditors.
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-4">
+                  {PRINCIPLES.map((p) => {
+                    const Icon = p.icon;
+                    return (
+                      <li key={p.title} className="flex items-start gap-3.5">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${p.tone}`}>
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="pt-0.5">
+                          <h4 className="text-[15px] font-semibold text-[#090A0C]">{p.title}</h4>
+                          <p className="text-sm text-slate-500 mt-0.5 leading-relaxed">{p.text}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-                <div className="flex items-start space-x-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200 shadow-sm">
-                    <Lock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-[#090A0C]">Strict Professional Confidentiality</h4>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed font-light">
-                      Your financial and corporate records are protected with bank-grade encryption and stringent legal non-disclosure agreements under UAE federal law.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-gold-50 text-gold-700 flex items-center justify-center shrink-0 border border-gold-200 shadow-sm">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-[#090A0C]">Commercial Flexibility & Due Care</h4>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed font-light">
-                      Custom-tailored scopes matching your exact operational rhythm, from high-growth tech ventures to established family offices and industrial holdings.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2">
                 <Link
                   href="/about"
-                  className="text-xs font-bold text-crimson-700 hover:text-crimson-800 flex items-center group"
+                  className="text-sm font-semibold text-crimson-700 hover:text-crimson-800 inline-flex items-center group"
                 >
-                  <span>Explore our corporate history & institutional code</span>
+                  <span>More about ANK Global</span>
                   <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -204,51 +270,53 @@ export default async function HomePage() {
 
           <div className="lg:col-span-7">
             <ScrollReveal direction="left" delay={0.15}>
-              <div className="bg-[#090A0C] rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl border border-[#22242B]">
+              <div className="bg-[#090A0C] rounded-3xl p-6 sm:p-10 lg:p-12 text-white relative overflow-hidden shadow-2xl border border-[#22242B]">
                 <div className="absolute top-0 right-0 w-80 h-80 bg-crimson-600/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-80 h-80 bg-gold-400/8 rounded-full blur-3xl pointer-events-none" />
 
-                <div className="space-y-8 relative z-10">
+                <div className="space-y-6 sm:space-y-8 relative z-10">
                   <div className="border-b border-white/10 pb-6">
-                    <div className="flex items-center space-x-2 text-gold-400 text-xs font-bold uppercase tracking-widest">
-                      <Sparkles className="w-4 h-4 text-gold-400" />
-                      <span>Corporate Mission & Standard</span>
+                    <div className="flex items-center gap-2 text-gold-400 text-[11px] font-bold uppercase tracking-widest">
+                      <Sparkles className="w-4 h-4" />
+                      <span>Our Mission</span>
                     </div>
-                    <blockquote className="text-xl sm:text-2xl font-display italic text-slate-100 mt-3 leading-relaxed">
-                      “To serve clients to their utmost satisfaction, enabling informed business decisions that add measurable, lasting strategic value to their enterprises and stakeholders.”
+                    <blockquote className="text-lg sm:text-2xl font-display italic text-slate-100 mt-3 leading-relaxed">
+                      “To serve clients to their utmost satisfaction, enabling informed business decisions that add lasting value.”
                     </blockquote>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                    <div className="p-5 rounded-2xl bg-[#131418] border border-white/5 space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+                    <div className="p-4 sm:p-5 rounded-2xl bg-[#131418] border border-white/5 space-y-1.5">
                       <span className="text-gold-400 font-bold text-xs uppercase tracking-wider block">
                         Dedicated Practice Units
                       </span>
-                      <p className="text-xs text-slate-300 leading-relaxed font-light">
-                        Direct engagement with qualified Chartered Accountants and certified Tax Agents aligned specifically to your industry sector.
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        Work directly with Chartered Accountants and Tax Agents who know your sector.
                       </p>
                     </div>
-                    <div className="p-5 rounded-2xl bg-[#131418] border border-white/5 space-y-2">
+                    <div className="p-4 sm:p-5 rounded-2xl bg-[#131418] border border-white/5 space-y-1.5">
                       <span className="text-crimson-400 font-bold text-xs uppercase tracking-wider block">
-                        100% On-Time Filing Record
+                        On-Time Filing
                       </span>
-                      <p className="text-xs text-slate-300 leading-relaxed font-light">
-                        Meticulous statutory checklists ensuring zero late-filing fines across VAT, Corporate Tax, and ESR submissions.
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        Statutory checklists that keep VAT, Corporate Tax and ESR filings on schedule.
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
+                  <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
                     <div>
-                      <p className="text-xs font-semibold text-white">Direct Partner Consultation</p>
-                      <p className="text-xs text-gold-400 font-mono">+971 55 213 8281</p>
+                      <p className="text-sm font-semibold text-white">Speak to a partner</p>
+                      <a href="tel:+971552138281" className="text-sm text-gold-400 font-mono">
+                        +971 55 213 8281
+                      </a>
                     </div>
                     <MagneticButton>
                       <Link
                         href="/book-consultation"
-                        className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-neutral-950 font-bold text-xs uppercase tracking-wider hover:from-gold-400 hover:to-gold-300 transition-all text-center shadow-lg btn-shimmer"
+                        className="block px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-neutral-950 font-bold text-xs uppercase tracking-wider hover:from-gold-400 hover:to-gold-300 transition-all text-center shadow-lg btn-shimmer"
                       >
-                        Book Session Now
+                        Book a Session
                       </Link>
                     </MagneticButton>
                   </div>
@@ -259,80 +327,64 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. LATEST UAE REGULATORY INSIGHTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      {/* 5. LATEST INSIGHTS */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-7 sm:space-y-10">
         <ScrollReveal direction="up">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-crimson-600 bg-crimson-50 px-3 py-1 rounded-full border border-crimson-100">
-                Thought Leadership & Circulars
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#090A0C]">
-                Latest UAE Accounting & Tax Insights
-              </h2>
-            </div>
-            <Link
-              href="/insights"
-              className="text-xs font-bold text-[#090A0C] hover:text-crimson-600 flex items-center transition-colors group"
-            >
-              <span>Explore all insights & updates</span>
-              <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+          <SectionHeading
+            eyebrow="Insights"
+            title="Latest UAE Tax & Accounting Insights"
+            linkHref="/insights"
+            linkText="View all insights"
+          />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Mobile: swipeable row. Tablet/desktop: 3-column grid */}
+        <div className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {articles.map((article: any, i: number) => (
-            <ScrollReveal key={article.slug} direction="up" delay={i * 0.1}>
+            <ScrollReveal
+              key={article.slug}
+              direction="up"
+              delay={i * 0.08}
+              className="w-[82%] sm:w-[60%] md:w-auto shrink-0 snap-start"
+            >
               <CardHover className="h-full">
-                <article className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-2xl transition-all flex flex-col justify-between h-full">
-                  <div>
-                    <div className="h-52 overflow-hidden relative bg-[#090A0C]">
-                      {article.coverImage && (
-                        <img
-                          src={article.coverImage}
-                          alt={article.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                        />
-                      )}
-                      <div className="absolute top-4 left-4 bg-[#090A0C]/85 backdrop-blur-md text-gold-400 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-white/10">
-                        {article.category}
-                      </div>
-                    </div>
-
-                    <div className="p-6 sm:p-7 space-y-3.5">
-                      <div className="text-[11px] text-slate-400 flex items-center space-x-2">
-                        <span>
-                          {new Date(article.publishedAt).toLocaleDateString('en-AE', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </span>
-                        <span>•</span>
-                        <span>{article.readTimeMinutes} min read</span>
-                      </div>
-
-                      <h3 className="text-xl font-display font-bold text-[#090A0C] group-hover:text-crimson-600 transition-colors leading-snug">
-                        <Link href={`/insights/${article.slug}`}>{article.title}</Link>
-                      </h3>
-
-                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed font-light">
-                        {article.excerpt}
-                      </p>
+                <article className="group bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-2xl transition-all flex flex-col h-full">
+                  <div className="h-40 sm:h-48 overflow-hidden relative bg-[#090A0C]">
+                    {article.coverImage && (
+                      <img
+                        src={article.coverImage}
+                        alt={article.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                    )}
+                    <div className="absolute top-3 left-3 bg-[#090A0C]/85 backdrop-blur-md text-gold-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-white/10">
+                      {article.category}
                     </div>
                   </div>
 
-                  <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-slate-400">
-                      By {article.authorName}
-                    </span>
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <div className="text-xs text-slate-400">
+                      {new Date(article.publishedAt).toLocaleDateString('en-AE', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                      })}
+                      {' · '}
+                      {article.readTimeMinutes} min read
+                    </div>
+                    <h3 className="mt-2 text-[17px] sm:text-xl font-display font-bold text-[#090A0C] group-hover:text-crimson-600 transition-colors leading-snug line-clamp-3">
+                      <Link href={`/insights/${article.slug}`}>{article.title}</Link>
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                      {article.excerpt}
+                    </p>
                     <Link
                       href={`/insights/${article.slug}`}
-                      className="text-xs font-bold text-[#090A0C] group-hover:text-crimson-600 flex items-center transition-colors"
+                      className="mt-auto pt-4 text-sm font-semibold text-crimson-700 inline-flex items-center"
                     >
-                      <span>Read Article</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                      Read article
+                      <ChevronRight className="w-4 h-4 ml-0.5" />
                     </Link>
                   </div>
                 </article>
@@ -342,43 +394,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. CINEMATIC APPOINTMENT / HEAD OFFICE BANNER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 6. CONSULTATION BANNER */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <ScrollReveal direction="up">
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#090A0C] via-[#131418] to-[#090A0C] rounded-3xl p-8 sm:p-14 text-white border border-[#22242B] shadow-2xl">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#090A0C] via-[#131418] to-[#090A0C] rounded-3xl p-6 sm:p-12 lg:p-14 text-white border border-[#22242B] shadow-2xl">
             <div className="absolute -top-20 -right-20 w-96 h-96 bg-crimson-600/15 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-gold-400/10 rounded-full blur-[140px] pointer-events-none" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
               <div className="lg:col-span-8 space-y-4">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-gold-400 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">
+                <span className="inline-block text-[10px] uppercase font-bold tracking-widest text-gold-400 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">
                   Direct Partner Access
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
-                  Ready to Resolve Your UAE Tax & Audit Requirements?
+                <h2 className="text-[26px] leading-[1.2] sm:text-4xl font-display font-bold text-white tracking-tight">
+                  Need Help With UAE Tax or Audit?
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed font-light">
-                  Connect directly with our senior Chartered Accountants. We review your company structure, identify risk exposures, provide clear actionable guidance, and ensure complete regulatory alignment under UAE federal laws.
+                <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                  Talk to a senior Chartered Accountant. We review your structure, flag risks and give you a clear plan.
                 </p>
-                <div className="pt-2 flex flex-wrap gap-4 text-xs text-slate-300">
-                  <span className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-crimson-400 mr-2" />
-                    Office No. 402, Sheikh Saud Al Qasimi Bldg, Deira, Dubai
+                <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-6 text-sm text-slate-300">
+                  <span className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-crimson-400 mr-2 mt-0.5 shrink-0" />
+                    Office 402, Sheikh Saud Al Qasimi Bldg, Deira, Dubai
                   </span>
-                  <span className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-gold-400 mr-2" />
-                    Direct Telephone: +971 55 213 8281
-                  </span>
+                  <a href="tel:+971552138281" className="flex items-start hover:text-white">
+                    <CheckCircle className="w-4 h-4 text-gold-400 mr-2 mt-0.5 shrink-0" />
+                    +971 55 213 8281
+                  </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-center">
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
                 <MagneticButton>
                   <Link
                     href="/book-consultation"
-                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 text-white font-bold text-xs uppercase tracking-wider text-center hover:from-crimson-500 hover:to-crimson-600 transition-all shadow-xl shadow-crimson-900/40 border border-crimson-400/30 block btn-shimmer"
+                    className="w-full py-3.5 sm:py-4 px-6 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 text-white font-bold text-xs uppercase tracking-wider text-center hover:from-crimson-500 hover:to-crimson-600 transition-all shadow-xl shadow-crimson-900/40 border border-crimson-400/30 block btn-shimmer"
                   >
-                    Schedule Meeting Now
+                    Schedule a Meeting
                   </Link>
                 </MagneticButton>
 
@@ -386,9 +438,9 @@ export default async function HomePage() {
                   href="https://wa.me/971552138281"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-6 rounded-xl bg-[#131418] border border-[#22242B] text-slate-200 hover:text-white hover:border-gold-400/40 font-semibold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center space-x-2"
+                  className="w-full py-3.5 sm:py-4 px-6 rounded-xl bg-[#131418] border border-[#22242B] text-slate-200 hover:text-white hover:border-gold-400/40 font-semibold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center"
                 >
-                  <span>Chat on WhatsApp</span>
+                  Chat on WhatsApp
                 </a>
               </div>
             </div>

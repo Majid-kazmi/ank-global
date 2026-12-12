@@ -40,12 +40,12 @@ export default function MobileCalculatorTab() {
         onClick={() => setOpen(true)}
         aria-label="Open tax calculator"
         aria-expanded={open}
-        className={`fixed right-0 top-1/2 -translate-y-1/2 z-[55] flex flex-col items-center gap-2 pl-2 pr-1.5 py-3.5 rounded-l-xl bg-crimson-600 active:bg-crimson-700 text-white shadow-xl shadow-black/30 border border-r-0 border-crimson-400/40 transition-opacity ${
+        className={`fixed right-0 top-1/2 -translate-y-1/2 z-[55] flex flex-col items-center gap-1.5 pl-1.5 pr-1 py-3 rounded-l-lg bg-crimson-600 active:bg-crimson-700 text-white shadow-xl shadow-black/30 border border-r-0 border-crimson-400/40 transition-opacity ${
           open ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
-        <Calculator className="w-4 h-4 text-gold-300" />
-        <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] font-bold uppercase tracking-[0.18em]">
+        <Calculator className="w-3.5 h-3.5 text-gold-300" />
+        <span className="[writing-mode:vertical-rl] rotate-180 text-[9px] font-bold uppercase tracking-[0.16em]">
           Tax Calculator
         </span>
       </button>

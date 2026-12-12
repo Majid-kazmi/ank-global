@@ -87,20 +87,20 @@ export default function Navbar() {
       <nav
         className={`relative transition-all duration-300 ${
           scrolled
-            ? 'bg-[#090A0C] shadow-2xl border-b border-[#20222B] py-1'
-            : 'bg-[#090A0C] text-white border-b border-[#1A1B22] py-2'
+            ? 'bg-[#090A0C] shadow-2xl border-b border-[#20222B] py-0 lg:py-1'
+            : 'bg-[#090A0C] text-white border-b border-[#1A1B22] py-0 lg:py-2'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 sm:h-20">
+          <div className="flex justify-between items-center h-[60px] sm:h-[68px] lg:h-20">
             {/* Brand Identity - Official Vector Logo (Compact & Sleek) */}
             <Link
               href="/"
               onMouseEnter={() => setServicesDropdown(false)}
-              className="flex items-center shrink-0 py-1 mr-4 lg:mr-8 group"
+              className="flex items-center shrink-0 mr-4 lg:mr-8 group"
             >
               <div className="transition-transform duration-300 group-hover:scale-[1.02]">
-                <AnkLogo variant="dark" className="h-7 sm:h-8 lg:h-9 w-auto max-w-[150px] sm:max-w-[180px]" priority />
+                <AnkLogo variant="dark" className="h-10 sm:h-10 lg:h-11 w-auto max-w-[150px] sm:max-w-[170px] lg:max-w-[190px]" priority />
               </div>
             </Link>
 
@@ -435,10 +435,10 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Hamburger Button */}
-            <div className="flex lg:hidden items-center space-x-2">
+            <div className="flex lg:hidden items-center gap-1.5 -mr-2">
               <Link
                 href="/book-consultation"
-                className="px-3 py-1.5 rounded bg-crimson-600 text-white text-xs font-semibold hover:bg-crimson-500"
+                className="px-3.5 py-2 rounded-lg bg-crimson-600 text-white text-xs font-semibold hover:bg-crimson-500"
               >
                 Book
               </Link>
