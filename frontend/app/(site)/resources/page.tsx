@@ -10,42 +10,52 @@ import CardHover from '@/components/animations/CardHover';
 export const metadata: Metadata = {
   title: 'Download Company Profile & Resources | ANK Global Dubai',
   description:
-    'Download the official ANK Global Chartered Accountants corporate profile, UAE Corporate Tax readiness checklist, and Free Zone audit guidelines.',
+    'Download the ANK Global company profile and free practice guides on UAE e-invoicing, Corporate Tax, audited financial statements and VAT voluntary disclosures.',
 };
 
 export default function ResourcesPage() {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const documents = [
     {
-      title: 'ANK Global Official Corporate Profile',
+      title: 'ANK Global Company Profile 2027',
       category: 'Firm Brochure',
-      format: 'PDF Document',
-      size: '2.4 MB',
-      desc: 'Complete overview of our audit, corporate tax, VAT, and business advisory practices, senior leadership bios, and client engagement models.',
-      url: '/profile-download',
+      format: 'PDF, 14 pages',
+      size: '10 MB',
+      desc: 'Who we are, our four practices and fifteen services, the 2027 e-invoicing mandate, how we work, our leadership team, the sectors we serve and how to reach us.',
+      file: 'company-profile.pdf',
+      featured: true,
     },
     {
-      title: 'UAE Corporate Tax (9%) Compliance & SBR Checklist',
+      title: 'UAE E-Invoicing Readiness Guide 2027',
+      category: 'New · Tax Guide',
+      format: 'PDF, 6 pages',
+      size: '2.2 MB',
+      desc: 'Who is in scope, the ASP and go-live deadlines for every group, the penalties under Cabinet Decision No. 173 of 2026 and a six-step plan to go live on time.',
+      file: 'uae-e-invoicing-readiness-guide-2027.pdf',
+    },
+    {
+      title: 'UAE Corporate Tax Compliance Checklist',
       category: 'Regulatory Guide',
-      format: 'PDF Guide',
-      size: '1.1 MB',
-      desc: 'Step-by-step checklist to prepare financial ledgers, calculate non-deductible adjustments, and test Small Business Relief eligibility under AED 3M revenue.',
-      url: '/tools',
+      format: 'PDF, 6 pages',
+      size: '3.2 MB',
+      desc: 'Rates, registration, Small Business Relief (now to 2029), free zone rules, transfer pricing, record keeping, filing deadlines and twelve checks before every return.',
+      file: 'uae-corporate-tax-compliance-checklist.pdf',
     },
     {
-      title: 'DMCC, DIFC & Free Zone Audit Requirement Guide',
+      title: 'Audited Financial Statements & Free Zone Audit Guide',
       category: 'Audit Assurance',
-      format: 'PDF Guide',
-      size: '850 KB',
-      desc: 'Accredited auditor guidelines, filing deadlines, and mandatory documentation for trade license renewals across major UAE Free Zones.',
-      url: '/services/audit-and-assurance',
+      format: 'PDF, 5 pages',
+      size: '2.5 MB',
+      desc: 'Who needs an audit under company law, free zone rules and Ministerial Decision No. 84 of 2025, how the audit runs, the documents to prepare and common findings.',
+      file: 'audited-financial-statements-free-zone-audit-guide.pdf',
     },
     {
       title: 'UAE VAT Voluntary Disclosure (Form 211) Roadmap',
-      category: 'Taxation Whitepaper',
-      format: 'PDF Guide',
-      size: '920 KB',
-      desc: 'How to correct historical VAT return misstatements, calculate penalty exposure, and liaise with the Federal Tax Authority without incurring audit fines.',
-      url: '/services/uae-vat-compliance',
+      category: 'Tax Guide',
+      format: 'PDF, 5 pages',
+      size: '1.7 MB',
+      desc: 'When an error must be disclosed, the AED 10,000 and 20-business-day rules, the penalty changes from 14 April 2026 and six steps to a clean correction.',
+      file: 'uae-vat-voluntary-disclosure-roadmap.pdf',
     },
   ];
 
@@ -75,7 +85,7 @@ export default function ResourcesPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {documents.map((doc, idx) => (
-            <ScrollReveal key={idx} delay={idx * 0.08}>
+            <ScrollReveal key={idx} delay={idx * 0.08} className={doc.featured ? 'md:col-span-2' : undefined}>
               <CardHover className="h-full">
                 <div className="bg-white rounded-3xl p-8 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-gold-400 transition-all flex flex-col justify-between space-y-6 h-full">
                   <div className="space-y-4">
@@ -98,20 +108,23 @@ export default function ResourcesPage() {
                   </div>
 
                   <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href="/contact?intent=download-profile"
+                    <a
+                      href={`${basePath}/downloads/${doc.file}`}
+                      download
+                      target="_blank"
+                      rel="noopener"
                       className="inline-flex items-center text-xs font-bold text-navy-950 hover:text-crimson-600 transition-colors group"
                     >
                       <div className="w-8 h-8 rounded-full bg-gold-50 text-gold-700 group-hover:bg-crimson-600 group-hover:text-white transition-colors flex items-center justify-center mr-2.5">
                         <FileDown className="w-4 h-4" />
                       </div>
-                      <span>Download Document</span>
-                    </Link>
+                      <span>Download PDF</span>
+                    </a>
                     <Link
                       href="/book-consultation"
                       className="text-xs text-slate-400 hover:text-navy-950 font-medium"
                     >
-                      Request Printed Copy
+                      Talk to an advisor
                     </Link>
                   </div>
                 </div>

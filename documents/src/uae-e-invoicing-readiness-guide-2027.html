@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UAE E-Invoicing Readiness Guide 2027 — ANK Global</title>
+<link rel="stylesheet" href="ank-doc.css"><link rel="stylesheet" href="guide.css">
+</head><body>
+
+<!-- COVER -->
+<section class="page dark gcover">
+  <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=62&sat=-55')"></div>
+  <div class="veil"></div><div class="cut"></div>
+  <div class="streaks" style="left:0; right:0; top:150mm; height:40mm; transform: skewY(-9deg);"></div>
+  <div class="blade" style="left:-20mm; top:204mm; width:270mm; height:7mm; transform: rotate(-9deg);"></div>
+  <div class="arrow-streak" style="left:90mm; top:190mm; width:80mm; transform: rotate(-9deg);"></div>
+  <img src="../../frontend/public/images/brand/ank-logo-white.svg" style="position:absolute; top:16mm; left:18mm; height:12mm" alt="ANK Global">
+  <div class="ghost" style="right:-12mm; top:28mm; font-size:130pt;">2027</div>
+  <div style="position:absolute; left:18mm; top:70mm; max-width:160mm;">
+    <div class="type">Practice Guide &middot; Tax</div>
+    <h1 style="margin-top:6mm;">UAE <span class="hl">E-Invoicing</span><br>Readiness Guide</h1>
+    <p style="margin-top:6mm; font-size:11pt; color:#C5C8D1; max-width:120mm;">Who is in scope, every deadline, the penalties, and a step-by-step plan to go live on time.</p>
+  </div>
+  <div class="inside">
+    <div><small>01</small>What changes</div>
+    <div><small>02</small>Deadlines</div>
+    <div><small>03</small>Penalties</div>
+    <div><small>04</small>Action plan</div>
+  </div>
+  <div class="meta"><div class="d">Rules as at 12 December 2026<br>ankglobal.co</div><div class="bars" style="position:relative"><i></i><i></i><i></i><i class="g" style="height:27mm"></i></div></div>
+</section>
+
+<!-- P2 WHAT CHANGES -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner">
+    <div class="kicker">01 &middot; What changes</div>
+    <h2 class="sec-title">PDF invoices are<br><span class="hl">no longer enough.</span></h2>
+    <p class="lead">Under Ministerial Decisions No. 243 and No. 244 of 2025, UAE businesses must issue and receive tax invoices and tax credit notes as structured electronic data, exchanged through an Accredited Service Provider (ASP).</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">B2B<em>.</em></div><div class="l">Business-to-business transactions are in scope</div></div>
+      <div class="kpi"><div class="v">B2G<em>.</em></div><div class="l">Business-to-government transactions are in scope</div></div>
+      <div class="kpi"><div class="v">ASP<em>.</em></div><div class="l">Every in-scope business must appoint an accredited provider</div></div>
+    </div>
+    <div class="body">
+      <div class="h">How the model works</div>
+      <p>The UAE uses a decentralised exchange model based on Peppol. Your system sends invoice data to your ASP. Your ASP validates it and delivers it to your customer's ASP, and the tax data is reported to the Federal Tax Authority (FTA) in near real time.</p>
+      <div class="h">What it means in practice</div>
+      <ul class="list">
+        <li>Invoices must be generated as structured data that follows the UAE e-invoicing data standard, not as a PDF or paper document.</li>
+        <li>Your ERP or accounting system must be able to produce, send and receive that data through your ASP.</li>
+        <li>Customer and supplier master data (TRNs, addresses, identifiers) must be accurate, or invoices will be rejected.</li>
+        <li>Business-to-consumer (B2C) transactions are not covered in the current phase.</li>
+      </ul>
+      <div class="callout" style="margin-top:5mm;"><div style="padding-left:3mm;"><div class="kicker">Good to know</div><p style="margin-top:2mm; font-size:9pt;">Businesses may join voluntarily before their mandatory date. A pilot with selected taxpayers began on 1 July 2026.</p></div></div>
+    </div>
+  </div>
+  <div class="panel" style="height:60mm;">
+    <div class="streaks" style="inset:0; opacity:.5"></div>
+    <div class="ptitle">How an invoice <span>moves.</span></div>
+    <div class="pk">Exchange model</div>
+    <div class="flow">
+      <div class="node"><small>01</small><b>Your ERP</b><i>Creates the invoice as structured data</i></div><div class="ar"></div>
+      <div class="node hot"><small>02</small><b>Your ASP</b><i>Validates and sends it on the network</i></div><div class="ar"></div>
+      <div class="node hot"><small>03</small><b>Customer&rsquo;s ASP</b><i>Receives and checks the invoice</i></div><div class="ar"></div>
+      <div class="node"><small>04</small><b>Customer&rsquo;s ERP</b><i>Books it without re-keying</i></div>
+    </div>
+    <div class="fta"><b>FTA</b>Tax data from each invoice is reported to the Federal Tax Authority through the ASPs.</div>
+  </div>
+  <div class="folio"><span>UAE E-Invoicing Readiness Guide</span><span class="n"><b>02</b></span></div>
+</section>
+
+<!-- P3 DEADLINES -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner">
+    <div class="kicker">02 &middot; Deadlines</div>
+    <h2 class="sec-title">Know your <span class="hl">two dates.</span></h2>
+    <p class="lead">Each group has a deadline to appoint an ASP and a later date to go live. Your revenue decides which group you are in.</p>
+    <table class="t" style="margin-top:7mm;">
+      <tr><th>Who</th><th>Appoint an ASP by</th><th>Go live from</th></tr>
+      <tr><td><b>Revenue of AED 50 million or more</b></td><td>30 October 2026<br><span class="note">Passed &mdash; act now if you have not appointed one</span></td><td><b>1 January 2027</b></td></tr>
+      <tr><td><b>Revenue below AED 50 million</b></td><td>31 March 2027</td><td><b>1 July 2027</b></td></tr>
+      <tr><td><b>Government entities</b></td><td>31 March 2027</td><td><b>1 October 2027</b></td></tr>
+    </table>
+    <p class="note" style="margin-top:3mm;">The AED 50M group's ASP deadline was moved from 31 July 2026 to 30 October 2026 by Ministerial Decision No. 66 of 2026.</p>
+
+    <div style="position:relative; margin-top:9mm; height:48mm; background:var(--ink); border-radius:4mm; overflow:hidden;">
+      <div class="streaks" style="inset:0;"></div>
+      <div class="blade" style="left:-10mm; top:30mm; width:220mm; height:2px; transform: rotate(0deg); background: linear-gradient(90deg, rgba(255,255,255,.1), var(--red) 40%, var(--gold));"></div>
+      <div style="position:absolute; left:8mm; right:8mm; top:8mm; display:grid; grid-template-columns:repeat(5,1fr); gap:3mm;">
+        <div><div class="num" style="color:#ff3b40">JUL 2026</div><div style="color:#fff; font:700 9pt 'Plus Jakarta Sans'; margin-top:1mm">Pilot starts</div></div>
+        <div><div class="num" style="color:#ff3b40">30 OCT 2026</div><div style="color:#fff; font:700 9pt 'Plus Jakarta Sans'; margin-top:1mm">ASP, AED 50M+</div></div>
+        <div><div class="num" style="color:#ff3b40">1 JAN 2027</div><div style="color:#fff; font:700 9pt 'Plus Jakarta Sans'; margin-top:1mm">Go-live, AED 50M+</div></div>
+        <div><div class="num" style="color:#ff3b40">31 MAR 2027</div><div style="color:#fff; font:700 9pt 'Plus Jakarta Sans'; margin-top:1mm">ASP, others &amp; govt</div></div>
+        <div><div class="num" style="color:var(--gold)">JUL &ndash; OCT 2027</div><div style="color:#fff; font:700 9pt 'Plus Jakarta Sans'; margin-top:1mm">Go-live, SMEs &amp; govt</div></div>
+      </div>
+      <div style="position:absolute; left:8mm; right:8mm; top:27.5mm; display:grid; grid-template-columns:repeat(5,1fr);">
+        <i style="width:3.6mm;height:3.6mm;border-radius:50%;background:var(--ink);border:2px solid var(--red);display:block"></i>
+        <i style="width:3.6mm;height:3.6mm;border-radius:50%;background:var(--ink);border:2px solid var(--red);display:block"></i>
+        <i style="width:3.6mm;height:3.6mm;border-radius:50%;background:var(--red);border:2px solid var(--red);display:block"></i>
+        <i style="width:3.6mm;height:3.6mm;border-radius:50%;background:var(--ink);border:2px solid var(--gold);display:block"></i>
+        <i style="width:3.6mm;height:3.6mm;border-radius:50%;background:var(--gold);border:2px solid var(--gold);display:block"></i>
+      </div>
+      <div style="position:absolute; left:8mm; bottom:6mm; font-size:8pt; color:#A9ADB8;">Timeline is indicative of published dates. Your own dates depend on your revenue group.</div>
+    </div>
+
+    <div class="h" style="margin-top:7mm;">Which revenue counts?</div>
+    <p style="font-size:9.4pt;">The threshold is based on your revenue as defined in the Ministerial Decisions. If your revenue is close to AED 50 million, confirm your group early: being in the larger group means a deadline six months earlier.</p>
+  </div>
+  <div class="panel" style="height:60mm;">
+    <div class="ptitle">Going live on 1 July 2027? <span>Work backwards.</span></div>
+    <div class="pk">Suggested plan</div>
+    <div class="back-plan">
+      <div class="c"><div class="t">DEC &ndash; JAN</div><div class="d">Confirm scope, entities and invoice types</div><div class="b" style="height:7mm"></div></div>
+      <div class="c"><div class="t">FEB &ndash; MAR</div><div class="d">Assess ERP and data; appoint ASP by 31 Mar</div><div class="b" style="height:11mm"></div></div>
+      <div class="c"><div class="t">APR &ndash; MAY</div><div class="d">Integrate, map fields, clean master data</div><div class="b" style="height:15mm"></div></div>
+      <div class="c"><div class="t">JUNE</div><div class="d">Test with customers and suppliers, train teams</div><div class="b" style="height:19mm"></div></div>
+      <div class="c g"><div class="t">1 JULY 2027</div><div class="d">Go live and monitor rejections weekly</div><div class="b" style="height:23mm"></div></div>
+    </div>
+  </div>
+  <div class="folio"><span>UAE E-Invoicing Readiness Guide</span><span class="n"><b>03</b></span></div>
+</section>
+
+<!-- P4 PENALTIES -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner">
+    <div class="kicker">03 &middot; Penalties</div>
+    <h2 class="sec-title">What non-compliance<br><span class="hl">costs.</span></h2>
+    <p class="lead">Cabinet Decision No. 173 of 2026 sets the administrative penalties for e-invoicing violations. It repeals Cabinet Decision No. 106 of 2025.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">AED 5K<em>+</em></div><div class="l">Failing to implement the system or appoint an ASP: AED 5,000, then AED 5,000 per month</div></div>
+      <div class="kpi"><div class="v">50K<em>.</em></div><div class="l">Cap of AED 50,000 for that violation within any 12-month period</div></div>
+      <div class="kpi"><div class="v">AED 100<em>.</em></div><div class="l">Per e-invoice or credit note not issued or sent as required, up to AED 5,000 a month</div></div>
+    </div>
+    <div class="body">
+      <div class="h">Where businesses get caught</div>
+      <ul class="list">
+        <li>Appointing an ASP late, or appointing one without finishing integration and testing.</li>
+        <li>Sending invoices with wrong or missing data, which the network rejects.</li>
+        <li>Continuing to issue PDF invoices to some customers after the go-live date.</li>
+        <li>Not telling the FTA or the ASP about system failures within the required time.</li>
+        <li>Master data errors, such as incorrect customer TRNs, that cause invoices to fail.</li>
+      </ul>
+      <div class="h">The costs beyond the fine</div>
+      <div class="costs">
+        <div class="card edge"><div class="num">01</div><h4>Rejected invoices</h4><p>Invoices that fail validation never reach your customer, so they cannot be booked or paid.</p></div>
+        <div class="card edge"><div class="num">02</div><h4>Slower cash flow</h4><p>Every rejection restarts the payment cycle and stretches your receivable days.</p></div>
+        <div class="card edge"><div class="num">03</div><h4>Customer friction</h4><p>Large buyers will expect compliant e-invoices from day one of their own go-live.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pband" style="height:84mm;">
+    <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=62&sat=-70')"></div>
+    <div class="vl"></div>
+    <div class="blade" style="left:-20mm; top:-2mm; width:270mm; height:4mm; transform: rotate(-3deg);"></div>
+    <div style="position:absolute; left:18mm; top:20mm; max-width:130mm;">
+      <div class="kicker" style="color:var(--gold)">Our view</div>
+      <div style="margin-top:4mm; font:700 15pt/1.3 'Plus Jakarta Sans'; letter-spacing:-0.01em;">Treat go-live as a <span style="color:#ff2a2f">finance-system project</span>, not a last-minute filing.</div>
+      <p style="margin-top:3mm; font-size:8.6pt; color:#A9ADB8; max-width:120mm;">The fines are modest next to invoices your customers cannot accept and payments that arrive late.</p>
+    </div>
+    <div class="folio"><span>UAE E-Invoicing Readiness Guide</span><span class="n"><b>04</b></span></div>
+  </div>
+</section>
+
+<!-- P5 ACTION PLAN -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner">
+    <div class="kicker">04 &middot; Action plan</div>
+    <h2 class="sec-title">Six steps to <span class="hl">go live.</span></h2>
+    <div class="steps tight">
+      <div class="st"><div><h3>Confirm your scope and dates</h3><p>Check your revenue group, list every entity and every invoice type you issue and receive, including credit notes.</p></div></div>
+      <div class="st"><div><h3>Assess your systems and data</h3><p>Test whether your ERP can produce the required data fields. Clean customer and supplier master data, especially TRNs.</p></div></div>
+      <div class="st"><div><h3>Select and appoint an ASP</h3><p>Choose a provider accredited by the Ministry of Finance, compare integration options and sign before your deadline.</p></div></div>
+      <div class="st"><div><h3>Integrate and map</h3><p>Connect your system to the ASP, map your invoice data to the UAE standard and set up receiving for supplier invoices.</p></div></div>
+      <div class="st"><div><h3>Test end to end</h3><p>Run test invoices, credit notes and rejections with real customers and suppliers. Fix errors before go-live.</p></div></div>
+      <div class="st"><div><h3>Train, switch on, monitor</h3><p>Train finance and sales teams, update procedures, go live on your date and review rejections every week.</p></div></div>
+    </div>
+    <div class="h" style="margin-top:6mm;">Readiness checklist</div>
+    <ul class="check">
+      <li><span><b>Revenue group confirmed</b> and dates in the finance calendar</span></li>
+      <li><span><b>ASP appointed</b> before the deadline for your group</span></li>
+      <li><span><b>ERP able to generate</b> the required structured data</span></li>
+      <li><span><b>Master data cleaned</b> &mdash; TRNs, addresses and identifiers</span></li>
+      <li><span><b>Testing completed</b> with key customers and suppliers</span></li>
+    </ul>
+  </div>
+  <div class="panel" style="height:20mm; display:flex; align-items:center; justify-content:space-between; padding:0 8mm;">
+    <div class="streaks" style="inset:0; opacity:.4"></div>
+    <div style="position:relative; font:700 11pt 'Plus Jakarta Sans';">Stuck on a step? <span style="color:#ff3b40">We run readiness assessments.</span></div>
+    <div style="position:relative; font:700 8pt 'Plus Jakarta Sans'; letter-spacing:.12em; color:var(--gold);">+971 55 213 8281</div>
+  </div>
+  <div class="folio"><span>UAE E-Invoicing Readiness Guide</span><span class="n"><b>05</b></span></div>
+</section>
+
+<!-- BACK -->
+<section class="page dark back">
+  <div class="streaks" style="inset:0;"></div>
+  <div class="blade" style="left:-30mm; top:28mm; width:300mm; height:66mm; transform: rotate(-12deg);"></div>
+  <div class="streaks" style="left:0; right:0; top:18mm; height:86mm; transform: skewY(-12deg);"></div>
+  <div style="position:absolute; left:18mm; top:44mm; font: 800 32pt/1 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.04em;">Get e-invoicing<br>ready with ANK.</div>
+  <div class="arrow-streak" style="left:18mm; top:116mm; width:80mm; transform: rotate(-12deg);"></div>
+  <div class="cta-box">
+    <div class="kicker">How we help</div>
+    <p style="margin-top:3mm; max-width:150mm; font-size:10pt;">Readiness assessment, ASP selection, ERP integration and data mapping, testing, team training and go-live support &mdash; one team from scope to switch-on.</p>
+    <div style="margin-top:7mm;">
+      <div class="cta-line"><span class="k">Phone</span><span class="v">+971 55 213 8281</span></div>
+      <div class="cta-line"><span class="k">Email</span><span class="v">info@ankglobal.co</span></div>
+      <div class="cta-line"><span class="k">Office</span><span class="v">Office 402, Sheikh Saud Al Qasimi Bldg, Deira, Dubai</span></div>
+      <div class="cta-line"><span class="k">Web</span><span class="v">ankglobal.co/services/e-invoicing-uae</span></div>
+    </div>
+    <p class="note" style="margin-top:9mm; color:#7D818C; max-width:165mm;">Sources: UAE Ministry of Finance &mdash; Ministerial Decisions No. 243 and 244 of 2025, Ministerial Decision No. 66 of 2026, Cabinet Decision No. 173 of 2026. This guide reflects rules in force on 12 December 2026. It is general information, not tax advice; rules may change, so confirm your position before acting.</p>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:14mm; display:flex; justify-content:space-between; align-items:flex-end;">
+    <img src="../../frontend/public/images/brand/ank-logo-white.svg" style="height:11mm" alt="ANK Global">
+    <div class="note" style="color:#6F737E;">&copy; ANK Global &middot; ankglobal.co</div>
+  </div>
+</section>
+</body></html>

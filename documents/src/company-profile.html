@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ANK Global — Company Profile 2027</title>
+<link rel="stylesheet" href="ank-doc.css">
+<style>
+  /* profile-specific */
+  .cover .photo { inset: 0; background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=62&sat=-35'); }
+  .cover .veil { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(9,10,12,.97) 0 38%, rgba(9,10,12,.55) 62%, rgba(9,10,12,.25)); }
+  .cover .cut { position: absolute; inset: 0; background: var(--ink); clip-path: polygon(0 62%, 100% 44%, 100% 100%, 0 100%); }
+  .cover h1 { font-size: 64pt; line-height: .9; font-weight: 800; letter-spacing: -0.045em; color: #fff; }
+  .cover h1 .o { color: transparent; -webkit-text-stroke: 1.4px rgba(255,255,255,.85); }
+  .year { font: 800 13pt 'Plus Jakarta Sans'; letter-spacing: .5em; color: var(--gold); }
+  .pill-row { display: flex; gap: 2mm; flex-wrap: wrap; }
+  .toc-row { display: grid; grid-template-columns: 22mm 1fr 14mm; align-items: baseline; padding: 5.2mm 0; border-bottom: 1px solid var(--line); }
+  .toc-row .i { font: 800 24pt/1 'Plus Jakarta Sans'; color: transparent; -webkit-text-stroke: 1.1px var(--red); letter-spacing: -0.04em; }
+  .toc-row .t { font: 700 13pt 'Plus Jakarta Sans'; color: var(--ink); letter-spacing: -0.01em; }
+  .toc-row .t small { display: block; font: 400 8.5pt 'Inter'; color: var(--mute); letter-spacing: 0; margin-top: .6mm; }
+  .toc-row .p { font: 700 9pt 'Plus Jakarta Sans'; color: var(--mute); text-align: right; }
+  .stat { padding: 5mm 0 0; border-top: 2px solid var(--ink); }
+  .stat .big { color: var(--ink); }
+  .stat .big em { font-style: normal; color: var(--red); }
+  .stat span { display: block; font-size: 8.3pt; color: var(--mute); margin-top: 1.5mm; line-height: 1.4; }
+  .quote { font: 600 29pt/1.16 'Plus Jakarta Sans'; letter-spacing: -0.02em; color: #fff; }
+  .quote .hl { color: #ff2a2f; }
+  .value { padding: 5.5mm 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 14mm 1fr; gap: 3mm; }
+  .value .num { font-size: 10pt; padding-top: .8mm; }
+  .pillar { border-radius: 4mm; padding: 6mm; position: relative; overflow: hidden; min-height: 64mm; }
+  .pillar h3 { font-size: 14pt; margin: 4mm 0 2mm; }
+  .pillar .count { position: absolute; right: 5mm; top: 4mm; font: 800 40pt/1 'Plus Jakarta Sans'; color: transparent; -webkit-text-stroke: 1px rgba(220,0,6,.25); }
+  .pillar.ink { background: var(--ink); color: #fff; }
+  .pillar.ink .count { -webkit-text-stroke: 1px rgba(255,255,255,.15); }
+  .pillar.ink .list li { color: #C5C8D1; }
+  .pillar.light { background: var(--paper-2); }
+  .svc { padding: 6.2mm 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; }
+  .svc h3 { font-size: 11.5pt; display: flex; align-items: center; gap: 2mm; }
+  .svc p { font-size: 9.2pt; margin-top: .8mm; line-height: 1.45; }
+  .svc .tags { margin-top: 1.6mm; font-size: 7.6pt; color: var(--mute); line-height: 1.55; }
+  .svc .tags b { color: var(--red); font-weight: 700; }
+  .tl { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 8mm; }
+  .tl::before { content: ''; position: absolute; left: 0; right: 0; top: 4.2mm; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,.1), var(--red) 30%, var(--gold)); }
+  .tl .s { position: relative; padding-top: 11mm; }
+  .tl .s::before { content: ''; position: absolute; top: 2.2mm; left: 0; width: 4mm; height: 4mm; border-radius: 50%; background: var(--ink); border: 2px solid var(--red); }
+  .tl .s.g::before { border-color: var(--gold); background: var(--gold); }
+  .tl .d { font: 800 13pt/1.1 'Plus Jakarta Sans'; color: #fff; letter-spacing: -0.01em; }
+  .tl .l { font-size: 8.2pt; color: #A9ADB8; margin-top: 1.5mm; line-height: 1.4; }
+  .person { display: grid; grid-template-columns: 33mm 1fr; gap: 4.5mm; padding: 9.5mm 0; border-top: 1px solid var(--line); align-items: start; }
+  .person .ph { width: 33mm; height: 44mm; border-radius: 3mm; background-size: cover; background-position: center top; position: relative; overflow: hidden; filter: grayscale(1) contrast(1.05); box-shadow: inset 0 0 0 1px rgba(9,10,12,.10); }
+  .person { position: relative; }
+  .person::after { content: ''; position: absolute; left: 0; top: calc(9.5mm + 44mm - 1.6mm); height: 1.6mm; width: 20mm; background: var(--red); border-radius: 0 0 0 3mm; }
+  .person h3 { font-size: 11.5pt; }
+  .person .role { font: 700 7.2pt 'Plus Jakarta Sans'; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 1mm 0 1.6mm; }
+  .person p { font-size: 8.7pt; line-height: 1.45; }
+  .ind { display: grid; grid-template-columns: 8mm 1fr; gap: 2.5mm; align-items: center; padding: 7mm 0; border-bottom: 1px solid rgba(255,255,255,.1); font: 600 9.5pt 'Plus Jakarta Sans'; color: #fff; }
+  .ind .n { font: 800 8pt 'Plus Jakarta Sans'; color: #ff3b40; }
+  .step { position: relative; padding: 7mm 6mm 6mm; min-height: 46mm; border-radius: 3.5mm; background: var(--paper-2); overflow: hidden; }
+  .step .ghostn { position: absolute; right: 5mm; top: 4mm; font: 800 40pt/1 'Plus Jakarta Sans'; color: transparent; -webkit-text-stroke: 1px rgba(220,0,6,.2); }
+  .step h3 { font-size: 12pt; margin: 2mm 0 1.5mm; }
+  .step p { font-size: 9.2pt; line-height: 1.45; }
+  .contact-line { display: grid; grid-template-columns: 30mm 1fr; padding: 5.6mm 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .contact-line .k { font: 700 7pt 'Plus Jakarta Sans'; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); padding-top: .8mm; }
+  .contact-line .v { font: 600 12pt 'Plus Jakarta Sans'; color: #fff; line-height: 1.35; }
+  .contact-line .v small { display: block; font: 400 8.5pt 'Inter'; color: #9DA1AC; margin-top: .6mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= 01 COVER ================= -->
+<section class="page dark cover">
+  <div class="photo"></div>
+  <div class="veil"></div>
+  <div class="cut"></div>
+  <div class="streaks" style="left:0; right:0; top:46%; height:30mm; transform: skewY(-10deg);"></div>
+  <div class="blade" style="left:-20mm; top:166mm; width:270mm; height:9mm; transform: rotate(-10.2deg);"></div>
+  <div class="blade thin" style="left:60mm; top:184mm; width:190mm; height:1.6mm; transform: rotate(-10.2deg); opacity:.7"></div>
+  <div class="arrow-streak" style="left:96mm; top:150mm; width:90mm; transform: rotate(-10.2deg);"></div>
+
+  <img src="../../frontend/public/images/brand/ank-logo-white.svg" style="position:absolute; top:16mm; left:18mm; height:13mm;" alt="ANK Global">
+  <div style="position:absolute; top:19mm; right:18mm; text-align:right; font: 600 7pt 'Plus Jakarta Sans'; letter-spacing:.24em; text-transform:uppercase; color:#9DA1AC;">Tax &middot; Audit &middot; Accounting &middot; Advisory</div>
+
+  <div style="position:absolute; left:18mm; top:62mm;">
+    <div class="year">2027</div>
+    <h1 style="margin-top:5mm;">Company<br><span class="o">Profile</span></h1>
+    <p style="margin-top:7mm; max-width:92mm; font-size:11pt; color:#C5C8D1;">Chartered accountants and tax advisors helping UAE businesses stay compliant, audit-ready and built to grow.</p>
+  </div>
+
+  <div style="position:absolute; left:18mm; right:18mm; bottom:20mm; display:flex; justify-content:space-between; align-items:flex-end; gap:10mm;">
+    <div>
+      <div style="font: 800 15pt 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.01em;">Your Growth Partner</div>
+      <div style="font-size:8.5pt; color:#9DA1AC; margin-top:1.5mm;">Dubai, United Arab Emirates &nbsp;|&nbsp; ankglobal.co</div>
+    </div>
+    <div class="bars" style="position:relative"><i></i><i></i><i></i><i class="g" style="height:27mm"></i></div>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; top:222mm; display:grid; grid-template-columns:repeat(4,1fr); gap:0;">
+    <div style="border-left:2px solid var(--red); padding:1mm 0 1mm 4mm;"><div style="font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Tax</div><div style="font-size:7.5pt; color:#8A8E99; margin-top:1mm; line-height:1.4">Corporate Tax, VAT, Excise, E-Invoicing</div></div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:1mm 0 1mm 4mm;"><div style="font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Audit</div><div style="font-size:7.5pt; color:#8A8E99; margin-top:1mm; line-height:1.4">Statutory, internal &amp; risk assurance</div></div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:1mm 0 1mm 4mm;"><div style="font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Accounting</div><div style="font-size:7.5pt; color:#8A8E99; margin-top:1mm; line-height:1.4">Bookkeeping, IFRS, reporting</div></div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:1mm 0 1mm 4mm;"><div style="font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Advisory</div><div style="font-size:7.5pt; color:#8A8E99; margin-top:1mm; line-height:1.4">Setup, CFO, finance &amp; strategy</div></div>
+  </div>
+</section>
+
+<!-- ================= 02 CONTENTS ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="ghost" style="right:-8mm; top:16mm; font-size:120pt;">ANK</div>
+  <div class="inner">
+    <div class="kicker">Inside</div>
+    <h2 style="margin-top:5mm;">Contents</h2>
+    <div style="margin-top:12mm;">
+      <div class="toc-row"><span class="i">01</span><span class="t">Who We Are<small>Introduction, firm at a glance</small></span><span class="p">03</span></div>
+      <div class="toc-row"><span class="i">02</span><span class="t">Vision &amp; Mission<small>What drives the firm</small></span><span class="p">04</span></div>
+      <div class="toc-row"><span class="i">03</span><span class="t">Values &amp; Principles<small>The code we work by</small></span><span class="p">05</span></div>
+      <div class="toc-row"><span class="i">04</span><span class="t">Our Practices<small>Fifteen services in four practice areas</small></span><span class="p">06</span></div>
+      <div class="toc-row"><span class="i">05</span><span class="t">E-Invoicing 2027<small>The mandate and how we get you ready</small></span><span class="p">10</span></div>
+      <div class="toc-row"><span class="i">06</span><span class="t">How We Work<small>Engagement approach</small></span><span class="p">11</span></div>
+      <div class="toc-row"><span class="i">07</span><span class="t">Leadership<small>The people behind your file</small></span><span class="p">12</span></div>
+      <div class="toc-row"><span class="i">08</span><span class="t">Industries &amp; Contact<small>Sectors served, how to reach us</small></span><span class="p">13</span></div>
+    </div>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:20mm; display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; z-index:1;">
+    <div class="stat"><div class="big">15<em>.</em></div><span>Services</span></div>
+    <div class="stat"><div class="big">04<em>.</em></div><span>Practice areas</span></div>
+    <div class="stat"><div class="big">01<em>.</em></div><span>Team that knows your business</span></div>
+  </div>
+  <div class="folio"><span>ANK Global &middot; Company Profile 2027</span><span class="n"><b>02</b></span></div>
+</section>
+
+<!-- ================= 03 WHO WE ARE ================= -->
+<section class="page">
+  <div class="photo" style="left:0; top:0; width:100%; height:104mm; background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=62&sat=-60'); "></div>
+  <div style="position:absolute; left:0; top:0; width:100%; height:104mm; background: linear-gradient(115deg, rgba(9,10,12,.82) 0 30%, rgba(9,10,12,.35) 65%, rgba(9,10,12,.45));"></div>
+  <div style="position:absolute; left:0; right:0; top:80mm; height:40mm; background:#fff; clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="blade" style="left:110mm; top:86mm; width:130mm; height:3.2mm; transform: rotate(-11.5deg);"></div>
+  <div style="position:absolute; left:18mm; top:22mm;">
+    <div class="kicker" style="color:var(--gold)"><span style="display:none"></span>01 &middot; Who We Are</div>
+  </div>
+  <div style="position:absolute; left:18mm; top:36mm; max-width:140mm;">
+    <h2 style="color:#fff; font-size:34pt;">Built in the UAE,<br>for UAE <span style="color:#ff2a2f">business.</span></h2>
+  </div>
+
+  <div class="inner" style="top:116mm;">
+    <div class="grid2" style="gap:9mm; grid-template-columns: 1.15fr 1fr;">
+      <div>
+        <p style="font: 500 12pt/1.5 'Plus Jakarta Sans'; color: var(--ink); letter-spacing:-0.005em;">ANK Global is a UAE-based firm of chartered accountants and tax advisors, founded by professionals to give companies one trusted partner for audit, tax, accounting and business advisory.</p>
+        <p style="margin-top:4mm;">We work with public and private companies across the UAE and the wider GCC, from start-ups setting up their first licence to established groups managing Corporate Tax, VAT and statutory audit across several entities.</p>
+        <p style="margin-top:3mm;">Our job is simple to describe: help leaders make lasting improvements to how their business performs, keep it fully compliant, and take the hardest regulatory questions off their desk.</p>
+      </div>
+      <div>
+        <div class="stat"><div class="big">15<em>.</em></div><span>Services across tax, audit, accounting, advisory and business setup</span></div>
+        <div class="stat" style="margin-top:5mm;"><div class="big">FTA<em>.</em></div><span>Registered tax agency, representing clients before the Federal Tax Authority</span></div>
+        <div class="stat" style="margin-top:5mm;"><div class="big">UAE<em>+</em></div><span>Mainland and free zone clients, with GCC reach</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; left:0; right:0; bottom:0; height:74mm; background:var(--ink); clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="streaks" style="left:0; right:0; bottom:0; height:74mm; clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="kicker" style="position:absolute; left:18mm; bottom:47mm; color:var(--gold);">Why clients choose ANK</div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:20mm; display:grid; grid-template-columns:repeat(4,1fr); gap:5mm;">
+    <div><div class="num" style="color:var(--gold)">01</div><div style="font:700 9.5pt/1.3 'Plus Jakarta Sans'; color:#fff; margin-top:1.5mm">ICAP, ACCA &amp; FCA qualified team</div></div>
+    <div><div class="num" style="color:var(--gold)">02</div><div style="font:700 9.5pt/1.3 'Plus Jakarta Sans'; color:#fff; margin-top:1.5mm">Associate auditor registered with free zones &amp; banks</div></div>
+    <div><div class="num" style="color:var(--gold)">03</div><div style="font:700 9.5pt/1.3 'Plus Jakarta Sans'; color:#fff; margin-top:1.5mm">EmaraTax filings &amp; FTA representation</div></div>
+    <div><div class="num" style="color:var(--gold)">04</div><div style="font:700 9.5pt/1.3 'Plus Jakarta Sans'; color:#fff; margin-top:1.5mm">Mainland, free zone &amp; GCC reach</div></div>
+  </div>
+  <div class="folio" style="z-index:2"><span style="color:#8A8E99">Who We Are</span><span class="n"><b>03</b></span></div>
+</section>
+
+<!-- ================= 04 VISION & MISSION ================= -->
+<section class="page dark">
+  <div class="streaks" style="left:0; right:0; top:0; height:100%;"></div>
+  <div class="blade" style="left:-30mm; top:138mm; width:300mm; height:40mm; transform: rotate(-12deg); opacity:.96;"></div>
+  <div class="streaks" style="left:0; right:0; top:118mm; height:70mm; transform: skewY(-12deg); opacity:.9"></div>
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo-white.svg" alt="">
+  <div class="inner" style="top:40mm;">
+    <div class="kicker">02 &middot; Vision</div>
+    <p class="quote" style="margin-top:7mm; max-width:160mm;">To help businesses everywhere reach their <span class="hl">highest growth</span> and profitability.</p>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; top:190mm;">
+    <div class="kicker">Mission</div>
+    <p class="quote" style="margin-top:7mm; max-width:165mm;">To serve every client so well that they make better business decisions &mdash; decisions that <span class="gold">add real value</span> to their business.</p>
+  </div>
+  <div class="arrow-streak" style="left:18mm; top:178mm; width:70mm;"></div>
+  <div class="bars" style="right:18mm; bottom:22mm;"><i></i><i></i><i></i><i class="g" style="height:27mm"></i></div>
+  <div class="folio"><span>Vision &amp; Mission</span><span class="n"><b>04</b></span></div>
+</section>
+
+<!-- ================= 05 VALUES ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="photo" style="right:0; top:0; width:62mm; height:100%; background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=62&sat=-100');  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="blade" style="left:163mm; top:-4mm; width:5mm; height:310mm; transform: rotate(3.6deg); transform-origin: top left;"></div>
+  <div class="inner" style="right:72mm;">
+    <div class="kicker">03 &middot; Values &amp; Principles</div>
+    <h2 style="margin-top:5mm;">The code<br>we <span class="hl">work by.</span></h2>
+    <p style="margin-top:4mm;">Our reputation rests on a professional code of conduct that shapes every engagement.</p>
+    <div style="margin-top:7mm;">
+      <div class="value"><span class="num">01</span><div><h3>Integrity</h3><p style="font-size:9pt">Straightforward and honest in every professional and business relationship.</p></div></div>
+      <div class="value"><span class="num">02</span><div><h3>Objectivity</h3><p style="font-size:9pt">No bias, conflict of interest or outside influence overrides our judgement.</p></div></div>
+      <div class="value"><span class="num">03</span><div><h3>Competence &amp; Due Care</h3><p style="font-size:9pt">Knowledge kept current with practice, legislation and technique.</p></div></div>
+      <div class="value"><span class="num">04</span><div><h3>Confidentiality</h3><p style="font-size:9pt">Client information is never used for our advantage or anyone else's.</p></div></div>
+      <div class="value"><span class="num">05</span><div><h3>Professional Behaviour</h3><p style="font-size:9pt">We comply with the law and avoid anything that discredits the profession.</p></div></div>
+      <div class="value" style="border-bottom:1px solid var(--line)"><span class="num">06</span><div><h3>Flexibility</h3><p style="font-size:9pt">We adapt to each client's changing goals, structure and budget.</p></div></div>
+    </div>
+  </div>
+  <div class="callout" style="position:absolute; left:18mm; right:72mm; bottom:22mm;">
+    <div style="padding-left:3mm;"><div class="kicker" style="font-size:6.5pt">Our standard</div>
+    <p style="margin-top:2.5mm; font:700 12pt/1.35 'Plus Jakarta Sans'; color:#fff;">The ethics of the profession, <span style="color:#ff3b40">applied to every file.</span></p>
+    <p style="margin-top:1.5mm; font-size:8.4pt;">These principles follow the codes of the professional accounting bodies our team belongs to.</p></div>
+  </div>
+  <div class="folio" style="right:72mm"><span>Values</span><span class="n"><b>05</b></span></div>
+</section>
+
+<!-- ================= 06 PRACTICES OVERVIEW ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="ghost" style="right:-6mm; top:30mm;">15</div>
+  <div class="inner">
+    <div class="kicker">04 &middot; Our Practices</div>
+    <h2 style="margin-top:5mm;">One partner.<br><span class="trail" style="margin-left:26mm"><span class="hl">Four practices.</span></span></h2>
+    <p style="margin-top:4mm; max-width:120mm;">Fifteen services, organised so you deal with one team that already knows your books, your licence and your tax position.</p>
+
+    <div class="grid2" style="margin-top:10mm; gap:5mm;">
+      <div class="pillar ink">
+        <span class="count">05</span>
+        <span class="chip dark">Tax</span>
+        <h3>Tax Services</h3>
+        <ul class="list"><li>UAE E-Invoicing <span class="chip gold" style="padding:.4mm 1.6mm; font-size:5.5pt; vertical-align:1px">New</span></li><li>Corporate Tax (9%)</li><li>VAT Advisory &amp; Filing</li><li>Excise Tax</li><li>Economic Substance</li></ul>
+      </div>
+      <div class="pillar light">
+        <span class="count">03</span>
+        <span class="chip">Assurance</span>
+        <h3>Financial &amp; Audit</h3>
+        <ul class="list"><li>Statutory Audit &amp; Assurance</li><li>Accounting &amp; Bookkeeping</li><li>Corporate Finance &amp; Valuation</li></ul>
+      </div>
+      <div class="pillar light">
+        <span class="count">03</span>
+        <span class="chip">Advisory</span>
+        <h3>Advisory &amp; Consulting</h3>
+        <ul class="list"><li>Management Consultancy</li><li>Smart Sourcing &amp; Virtual CFO</li><li>Professional Development</li></ul>
+      </div>
+      <div class="pillar ink" style="background: linear-gradient(135deg, var(--red-deep), var(--red));">
+        <span class="count" style="-webkit-text-stroke:1px rgba(255,255,255,.3)">04</span>
+        <span class="chip dark">Setup &amp; Tech</span>
+        <h3>Business Setup &amp; Tech</h3>
+        <ul class="list"><li style="color:#fff">Company Setup &mdash; Mainland &amp; Free Zone</li><li style="color:#fff">Corporate Bank Account Opening</li><li style="color:#fff">PRO &amp; Corporate Relations</li><li style="color:#fff">ERP Solutions</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="photo" style="left:0; right:0; bottom:0; height:56mm; background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=62&sat=-85');  clip-path: polygon(0 34%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div style="position:absolute; left:0; right:0; bottom:0; height:56mm; background: linear-gradient(90deg, rgba(9,10,12,.92), rgba(9,10,12,.35)); clip-path: polygon(0 34%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="blade" style="left:-10mm; top:236mm; width:250mm; height:2.6mm; transform: rotate(-5.4deg);"></div>
+  <div style="position:absolute; left:18mm; bottom:20mm; font:700 15pt/1.25 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.01em; max-width:130mm;">One engagement team. <span style="color:#ff2a2f">Every regulation</span> covered.</div>
+  <style>.pillar.ink[style*="red"] .list li::before { background: var(--gold); }</style>
+  <div class="folio" style="z-index:2"><span style="color:#8A8E99">Our Practices</span><span class="n"><b>06</b></span></div>
+</section>
+
+<!-- ================= 07 TAX ================= -->
+<section class="page">
+  <div class="photo" style="left:0; top:0; width:100%; height:62mm; background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=62&sat=-40'); "></div>
+  <div style="position:absolute; left:0; top:0; width:100%; height:62mm; background: linear-gradient(90deg, rgba(9,10,12,.92) 0 45%, rgba(9,10,12,.35));"></div>
+  <div class="blade" style="left:-10mm; top:58mm; width:240mm; height:4mm; transform: rotate(-3deg);"></div>
+  <div style="position:absolute; left:18mm; top:18mm;">
+    <div class="kicker" style="color:var(--gold)">Practice 01</div>
+    <h2 style="color:#fff; margin-top:4mm;">Tax Services</h2>
+    <p style="color:#C5C8D1; margin-top:2mm; max-width:100mm;">Registration to representation &mdash; every UAE tax, handled by one team.</p>
+  </div>
+  <div class="inner" style="top:74mm;">
+    <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/></svg></div><div><h3>UAE E-Invoicing <span class="chip gold">New &middot; 2027</span></h3><p>End-to-end readiness for the national e-invoicing mandate: scoping, Accredited Service Provider (ASP) selection, ERP integration, testing and team training.</p><div class="tags">Readiness assessment &middot; ASP selection &middot; ERP &amp; data mapping &middot; Testing &middot; Training &middot; Go-live support</div></div></div>
+    <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div><div><h3>Corporate Tax (9%)</h3><p>Registration, tax computation, return filing and planning under Federal Decree-Law No. 47 of 2022, including Free Zone (QFZP) and Small Business Relief reviews.</p><div class="tags">Registration &middot; Impact assessment &middot; Returns &middot; QFZP review &middot; Transfer pricing &middot; Tax groups</div></div></div>
+    <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div><div><h3>VAT Advisory &amp; Filing</h3><p>Every stage of VAT, from registration and returns to health checks, reconsiderations and refunds.</p><div class="tags">Registration &amp; de-registration &middot; Group registration &middot; Returns &middot; Health check &middot; Voluntary disclosure &middot; Reconsideration &middot; Refunds &middot; Training</div></div></div>
+    <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><div><h3>Excise Tax</h3><p>Registration and compliance for excise goods, designated zones and product registration.</p><div class="tags">Registration &middot; Returns &middot; Designated zones &middot; Product registration &middot; Compliance reviews</div></div></div>
+    <div class="svc" style="border-bottom:1px solid var(--line)"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div><div><h3>Economic Substance</h3><p>Substance reviews and support for historical ESR filings and authority queries.</p><div class="tags">Activity evaluation &middot; Notifications &amp; reports &middot; Authority correspondence</div></div></div>
+  </div>
+  <div class="callout" style="position:absolute; left:18mm; right:18mm; bottom:24mm;">
+    <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:8mm; align-items:center; padding-left:3mm;">
+      <div><div class="kicker">FTA representation</div><div style="font:700 14pt/1.25 'Plus Jakarta Sans'; color:#fff; margin-top:2.5mm;">Audits, queries and reconsiderations handled by a registered tax agency.</div></div>
+      <p style="font-size:8.8pt;">From your first registration to a Federal Tax Authority audit, one team keeps your filings consistent across Corporate Tax, VAT and e-invoicing.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Tax Services</span><span class="n"><b>07</b></span></div>
+</section>
+
+<!-- ================= 08 AUDIT & FINANCE ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="photo" style="left:0; bottom:0; width:100%; height:108mm; background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=62&sat=-50');  clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div style="position:absolute; left:0; bottom:0; width:100%; height:108mm; background: linear-gradient(180deg, transparent, rgba(9,10,12,.55)); clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="blade" style="left:-10mm; top:201mm; width:250mm; height:3mm; transform: rotate(-7.6deg);"></div>
+  <div class="inner">
+    <div class="kicker">Practice 02</div>
+    <h2 style="margin-top:4mm;">Financial <span class="hl">&amp; Audit</span></h2>
+    <p style="margin-top:2mm; max-width:120mm;">Numbers you can rely on &mdash; for regulators, banks, investors and your own decisions.</p>
+    <div style="margin-top:6mm;">
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg></div><div><h3>Statutory Audit &amp; Assurance</h3><p>External and internal audits under ISA and IFRS for mainland and free zone entities, plus risk and control reviews. Our associate audit partner is registered with UAE free zones and banks.</p><div class="tags">External audit &middot; Internal audit &middot; Enterprise risk (ERM) &middot; Risk advisory &middot; Fixed asset verification</div></div></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg></div><div><h3>Accounting &amp; Bookkeeping</h3><p>Monthly bookkeeping, management reporting and IFRS-compliant financial statements, kept ready for tax and audit.</p><div class="tags">Bookkeeping &middot; Management reporting &middot; IFRS implementation &middot; Accounting software</div></div></div>
+      <div class="svc" style="border-bottom:1px solid var(--line)"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><div><h3>Corporate Finance &amp; Valuation</h3><p>Independent support for transactions, restructuring and value creation.</p><div class="tags">Mergers &amp; acquisitions &middot; Business valuation &middot; Restructuring &middot; Transaction advisory &middot; Due diligence &middot; Wealth consultancy</div></div></div>
+    </div>
+  </div>
+  <div class="folio"><span style="color:#E5E7EB">Financial &amp; Audit</span><span class="n"><b style="color:#fff">08</b></span></div>
+</section>
+
+<!-- ================= 09 ADVISORY + SETUP ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner">
+    <div class="grid2" style="gap:9mm;">
+      <div>
+        <div class="kicker">Practice 03</div>
+        <h2 style="margin-top:4mm; font-size:24pt;">Advisory &amp;<br><span class="hl">Consulting</span></h2>
+        <p style="margin-top:3mm; font-size:9.4pt;">Strategy, people and finance capacity for growing companies.</p>
+        <div style="margin-top:5mm;">
+          <div class="svc" style="grid-template-columns:1fr"><div><h3>Management Consultancy</h3><p>Strategy, governance and controls that hold up as you grow.</p><div class="tags">Change management &middot; Corporate governance &middot; Strategy &middot; Policies &amp; procedures &middot; Internal controls &middot; Feasibility studies &middot; Debt collection</div></div></div>
+          <div class="svc" style="grid-template-columns:1fr"><div><h3>Smart Sourcing &amp; Virtual CFO</h3><p>Finance capacity on demand, without the full-time overhead.</p><div class="tags">Outsourced staff &middot; Business processes &middot; Virtual CFO &middot; Digitalisation</div></div></div>
+          <div class="svc" style="grid-template-columns:1fr; border-bottom:1px solid var(--line)"><div><h3>Professional Development</h3><p>Practical training for finance teams and managers.</p><div class="tags">Personal development &middot; Managers &amp; entrepreneurs &middot; HR &amp; admin &middot; Customer service</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Practice 04</div>
+        <h2 style="margin-top:4mm; font-size:24pt;">Business Setup<br><span class="hl">&amp; Tech</span></h2>
+        <p style="margin-top:3mm; font-size:9.4pt;">Everything needed to open, run and digitise a UAE company.</p>
+        <div style="margin-top:5mm;">
+          <div class="svc" style="grid-template-columns:1fr"><div><h3>Company Setup</h3><p>Mainland and free zone licensing, from activity selection to visas.</p><div class="tags">Jurisdiction advice &middot; Licensing &middot; Visas &middot; Ongoing compliance</div></div></div>
+          <div class="svc" style="grid-template-columns:1fr"><div><h3>Corporate Bank Accounts</h3><p>Bank-ready KYC files that move applications forward.</p><div class="tags">Bank selection &middot; KYC dossier &middot; Application follow-up</div></div></div>
+          <div class="svc" style="grid-template-columns:1fr"><div><h3>PRO &amp; Corporate Relations</h3><p>Government transactions handled for you.</p><div class="tags">Licence renewals &middot; Immigration &middot; Document attestation</div></div></div>
+          <div class="svc" style="grid-template-columns:1fr; border-bottom:1px solid var(--line)"><div><h3>ERP Solutions</h3><p>Systems chosen and set up for UAE VAT, Corporate Tax and e-invoicing.</p><div class="tags">Selection &middot; Implementation &middot; Data migration &middot; Training</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="photo" style="left:0; right:0; bottom:0; height:78mm; background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=62&sat=-80');  clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);"></div>
+  <div style="position:absolute; left:0; right:0; bottom:0; height:78mm; background: linear-gradient(90deg, rgba(166,0,4,.94), rgba(9,10,12,.55)); clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);"></div>
+  <div class="arrow-streak" style="left:18mm; bottom:50mm; width:60mm;"></div>
+  <div style="position:absolute; left:18mm; bottom:22mm; font:700 15pt/1.25 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.01em; max-width:140mm;">From licence to ledger &mdash; we set up the business and keep it running right.</div>
+  <div class="folio" style="z-index:2"><span style="color:#E5E7EB">Advisory &middot; Setup &amp; Tech</span><span class="n"><b style="color:#fff">09</b></span></div>
+</section>
+
+<!-- ================= 10 E-INVOICING ================= -->
+<section class="page dark">
+  <div class="photo" style="inset:0; background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=62&sat=-100'); opacity:.16; "></div>
+  <div class="streaks" style="left:0; right:0; top:30mm; height:70mm; transform: skewY(-8deg);"></div>
+  <div class="blade" style="left:-20mm; top:112mm; width:270mm; height:5mm; transform: rotate(-8deg);"></div>
+  <div class="ghost" style="right:-10mm; top:118mm; font-size:120pt;">2027</div>
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo-white.svg" alt="">
+  <div class="inner">
+    <div class="kicker">05 &middot; Spotlight</div>
+    <h2 style="margin-top:5mm; font-size:36pt; color:#fff;">E-invoicing is<br><span class="hl">mandatory</span> from 2027.</h2>
+    <p style="margin-top:5mm; max-width:125mm; font-size:10.5pt;">Under Ministerial Decisions No. 243 and 244 of 2025, UAE businesses must issue and receive B2B and B2G invoices electronically through an Accredited Service Provider (ASP). PDF and paper invoices will no longer meet the rules.</p>
+
+    <div class="tl" style="margin-top:56mm;">
+      <div class="s"><div class="d">1 Jan 2027</div><div class="l">Go-live for businesses with revenue of AED 50M or more</div></div>
+      <div class="s"><div class="d">31 Mar 2027</div><div class="l">ASP deadline for businesses below AED 50M and for government entities</div></div>
+      <div class="s"><div class="d">1 Jul 2027</div><div class="l">Go-live for businesses below AED 50M</div></div>
+      <div class="s g"><div class="d">1 Oct 2027</div><div class="l">Go-live for government entities</div></div>
+    </div>
+
+    <div class="grid3" style="margin-top:17mm;">
+      <div class="card"><div class="num">01</div><h3 style="margin-top:1.5mm; color:#fff; font-size:11pt;">Assess</h3><p style="font-size:8.5pt; margin-top:1mm;">Scope, invoice flows and data gaps in your ERP.</p></div>
+      <div class="card"><div class="num">02</div><h3 style="margin-top:1.5mm; color:#fff; font-size:11pt;">Connect</h3><p style="font-size:8.5pt; margin-top:1mm;">Select an ASP and integrate your systems.</p></div>
+      <div class="card"><div class="num">03</div><h3 style="margin-top:1.5mm; color:#fff; font-size:11pt;">Go live</h3><p style="font-size:8.5pt; margin-top:1mm;">Test, train your team and switch on with confidence.</p></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4.5mm; margin-top:11mm;">
+      <div style="border:1px solid rgba(220,0,6,.45); border-radius:3.5mm; padding:4.5mm 5mm; background:rgba(220,0,6,.08);"><div class="kicker" style="font-size:6.5pt">Penalty &middot; no system or ASP</div><div style="font:800 13pt 'Plus Jakarta Sans'; color:#fff; margin-top:2mm;">AED 5,000 + AED 5,000 / month</div><p style="font-size:8pt; margin-top:1mm;">Capped at AED 50,000 within 12 months</p></div>
+      <div style="border:1px solid rgba(220,0,6,.45); border-radius:3.5mm; padding:4.5mm 5mm; background:rgba(220,0,6,.08);"><div class="kicker" style="font-size:6.5pt">Penalty &middot; per invoice</div><div style="font:800 13pt 'Plus Jakarta Sans'; color:#fff; margin-top:2mm;">AED 100 per e-invoice</div><p style="font-size:8pt; margin-top:1mm;">Up to AED 5,000 per month</p></div>
+    </div>
+    <p class="note" style="margin-top:9mm; color:#7D818C;">Dates as published by the UAE Ministry of Finance (MD 244/2025 as amended by MD 66/2026). Penalties for non-compliance are set by Cabinet Decision No. 173 of 2026.</p>
+  </div>
+  <div class="folio"><span>E-Invoicing 2027</span><span class="n"><b>10</b></span></div>
+</section>
+
+<!-- ================= 11 HOW WE WORK ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="photo" style="left:0; top:0; width:100%; height:78mm; background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=62&sat=-70');  clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%);"></div>
+  <div style="position:absolute; left:0; top:0; width:100%; height:78mm; background: linear-gradient(90deg, rgba(9,10,12,.88), rgba(9,10,12,.2)); clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%);"></div>
+  <div class="blade" style="left:-10mm; top:76mm; width:250mm; height:3mm; transform: rotate(-6deg);"></div>
+  <div style="position:absolute; left:18mm; top:22mm;">
+    <div class="kicker" style="color:var(--gold)">06 &middot; How We Work</div>
+    <h2 style="margin-top:4mm; color:#fff;">Clear steps.<br>No surprises.</h2>
+  </div>
+  <div class="inner" style="top:92mm;">
+    <div class="grid2" style="gap:5mm;">
+      <div class="step"><span class="ghostn">01</span><span class="chip">Understand</span><h3>Listen &amp; diagnose</h3><p>We start with your business, structure and deadlines, then review records to find gaps and risks early.</p></div>
+      <div class="step"><span class="ghostn">02</span><span class="chip">Plan</span><h3>Scope &amp; fixed plan</h3><p>You receive a written scope, timeline, document list and fee before any work begins.</p></div>
+      <div class="step"><span class="ghostn">03</span><span class="chip">Deliver</span><h3>Execute &amp; file</h3><p>Our qualified team prepares, reviews and files &mdash; with a named lead you can always reach.</p></div>
+      <div class="step"><span class="ghostn">04</span><span class="chip">Sustain</span><h3>Stay compliant</h3><p>We track the next deadline and rule change, so compliance becomes routine rather than a rush.</p></div>
+    </div>
+    <div class="callout" style="margin-top:8mm;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6mm; padding-left:3mm;">
+        <div><div class="kicker" style="font-size:6.5pt">One team</div><p style="font-size:8.8pt; margin-top:2mm;">Tax, audit and accounting share one view of your business.</p></div>
+        <div><div class="kicker" style="font-size:6.5pt">Plain language</div><p style="font-size:8.8pt; margin-top:2mm;">Advice you can act on, not jargon you have to decode.</p></div>
+        <div><div class="kicker" style="font-size:6.5pt">Flexible models</div><p style="font-size:8.8pt; margin-top:2mm;">Retainer, fixed-fee or project &mdash; matched to your needs.</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:24mm; display:flex; align-items:flex-end; justify-content:space-between;">
+    <div style="font:800 24pt/1.05 'Plus Jakarta Sans'; letter-spacing:-0.03em; color:var(--ink);">Your deadlines<br>become <span class="hl">our deadlines.</span></div>
+    <div class="bars" style="position:relative"><i></i><i></i><i></i><i class="g" style="height:27mm"></i></div>
+  </div>
+  <div class="folio"><span>How We Work</span><span class="n"><b>11</b></span></div>
+</section>
+
+<!-- ================= 12 LEADERSHIP ================= -->
+<section class="page">
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo.svg" alt="">
+  <div class="inner" style="top:18mm;">
+    <div class="kicker">07 &middot; Leadership</div>
+    <h2 style="margin-top:4mm; font-size:26pt;">The people <span class="hl">behind your file.</span></h2>
+    <div class="grid2" style="gap:0 8mm; margin-top:5mm;">
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/naffar-hussain.jpg')"></div><div><h3>Naffar Hussain, ACA, APFA</h3><div class="role">CEO &amp; Managing Partner</div><p>12+ years in statutory audit, Corporate Tax, VAT and financial advisory. ICAP chartered accountant leading FTA representation, restructurings, IFRS assurance and e-invoicing onboarding.</p></div></div>
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/muhammad-ashfaq.jpg')"></div><div><h3>Muhammad Ashfaq</h3><div class="role">Partner &mdash; Structuring &amp; Expansion</div><p>13+ years in corporate structuring, licensing and cross-border expansion across the UAE, Oman, KSA and Europe. Advises founders on free zone vs mainland and banking.</p></div></div>
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/muhammad-kamran-shafi.jpg')"></div><div><h3>Muhammad Kamran Shafi, FCA</h3><div class="role">Director &mdash; Internal Audit &amp; Risk</div><p>20+ years in governance, risk assessment, internal audit and financial control transformation across the UAE and GCC.</p></div></div>
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/muhammad-awais-memon.jpg')"></div><div><h3>Muhammad Awais Memon, ACA</h3><div class="role">Senior Manager &mdash; Audit &amp; Assurance</div><p>10+ years leading statutory audits and IFRS reporting under ISA for DMCC, DIFC, JAFZA and mainland entities.</p></div></div>
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/muhammad-akhtar.jpg')"></div><div><h3>Muhammad Akhtar, ACCA</h3><div class="role">Senior Manager &mdash; Tax &amp; Compliance</div><p>FTA compliance, EmaraTax VAT filings, health checks and Corporate Tax registrations for trading and service groups.</p></div></div>
+      <div class="person"><div class="ph" style="background-image:url('../../frontend/public/images/team/mazhar-bashir.jpg')"></div><div><h3>Mazhar Bashir, ACCA</h3><div class="role">Senior Accountant &amp; Tax Consultant</div><p>13+ years across treasury, accounting, VAT and excise advisory, bookkeeping and IFRS conversions.</p></div></div>
+    </div>
+  </div>
+  <div class="callout" style="position:absolute; left:18mm; right:18mm; bottom:22mm;">
+    <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:5mm; padding-left:3mm;">
+      <div><div class="big" style="color:#fff; font-size:20pt">ACA</div><p style="font-size:8pt; margin-top:1mm">ICAP chartered accountants</p></div>
+      <div><div class="big" style="color:#fff; font-size:20pt">FCA</div><p style="font-size:8pt; margin-top:1mm">Fellow chartered accountant</p></div>
+      <div><div class="big" style="color:#fff; font-size:20pt">ACCA</div><p style="font-size:8pt; margin-top:1mm">Certified accountants</p></div>
+      <div><div class="big" style="color:#fff; font-size:20pt">APFA</div><p style="font-size:8pt; margin-top:1mm">Associate public finance accountant</p></div>
+    </div>
+  </div>
+  <div class="folio"><span>Leadership</span><span class="n"><b>12</b></span></div>
+</section>
+
+<!-- ================= 13 INDUSTRIES ================= -->
+<section class="page dark">
+  <div class="photo" style="right:0; top:0; width:78mm; height:100%; background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=62&sat=-80');  opacity:.55; clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);"></div>
+  <div class="blade" style="left:158mm; top:-4mm; width:5mm; height:310mm; transform: rotate(5.7deg); transform-origin: top left;"></div>
+  <img class="toplogo" src="../../frontend/public/images/brand/ank-logo-white.svg" alt="">
+  <div class="inner" style="right:90mm;">
+    <div class="kicker">08 &middot; Industries</div>
+    <h2 style="margin-top:4mm; color:#fff;">Sectors<br><span class="hl">we serve.</span></h2>
+    <div class="grid2" style="gap:0 7mm; margin-top:9mm;">
+      <div class="ind"><span class="n">01</span>Banking &amp; Financial Services</div>
+      <div class="ind"><span class="n">02</span>Real Estate &amp; Construction</div>
+      <div class="ind"><span class="n">03</span>Engineering &amp; IT</div>
+      <div class="ind"><span class="n">04</span>Media, Events &amp; Exhibitions</div>
+      <div class="ind"><span class="n">05</span>Investment Funds</div>
+      <div class="ind"><span class="n">06</span>Health &amp; Pharmaceuticals</div>
+      <div class="ind"><span class="n">07</span>Energy, Oil &amp; Gas</div>
+      <div class="ind"><span class="n">08</span>Industrial &amp; Manufacturing</div>
+      <div class="ind"><span class="n">09</span>Hospitality &amp; Transport</div>
+      <div class="ind"><span class="n">10</span>Insurance</div>
+      <div class="ind"><span class="n">11</span>Education</div>
+      <div class="ind"><span class="n">12</span>Retail &amp; Consumer</div>
+      <div class="ind"><span class="n">13</span>Automotive</div>
+      <div class="ind"><span class="n">14</span>Telecommunications</div>
+      <div class="ind"><span class="n">15</span>Food &amp; Beverages</div>
+    </div>
+  </div>
+  <div style="position:absolute; left:18mm; width:100mm; bottom:22mm;">
+    <div class="arrow-streak" style="position:relative; display:block; width:50mm; margin-bottom:6mm;"></div>
+    <div style="font:700 15pt/1.3 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.01em;">Every sector has its own tax and audit questions. <span style="color:#ff2a2f">We already know them.</span></div>
+    <p style="margin-top:3mm; font-size:9pt;">From VAT on real estate to free zone rules for trading companies, our team brings the sector context to every file.</p>
+  </div>
+  <div class="folio" style="right:90mm"><span>Industries</span><span class="n"><b>13</b></span></div>
+</section>
+
+<!-- ================= 14 CONTACT / BACK ================= -->
+<section class="page dark">
+  <div class="streaks" style="left:0; right:0; top:0; height:100%;"></div>
+  <div class="blade" style="left:-30mm; top:30mm; width:300mm; height:70mm; transform: rotate(-12deg);"></div>
+  <div class="streaks" style="left:0; right:0; top:20mm; height:90mm; transform: skewY(-12deg);"></div>
+  <div class="arrow-streak" style="left:18mm; top:118mm; width:80mm; transform: rotate(-12deg);"></div>
+  <div style="position:absolute; left:18mm; top:46mm;">
+    <div style="font: 800 40pt/0.95 'Plus Jakarta Sans'; color:#fff; letter-spacing:-0.04em;">Let&rsquo;s talk<br>growth.</div>
+  </div>
+  <div class="inner" style="top:136mm;">
+    <div class="kicker">Contact</div>
+    <div style="margin-top:5mm;">
+      <div class="contact-line"><span class="k">Phone</span><span class="v">+971 55 213 8281<small>WhatsApp on the same number</small></span></div>
+      <div class="contact-line"><span class="k">Email</span><span class="v">info@ankglobal.co</span></div>
+      <div class="contact-line"><span class="k">Office</span><span class="v">Office 402, Sheikh Saud Al Qasimi Building<small>Opposite Al Reef Mall, 159 Salah Al Din St, Deira, Dubai, UAE &middot; P.O. Box 37212</small></span></div>
+      <div class="contact-line"><span class="k">Hours</span><span class="v">Monday &ndash; Friday, 9:00 AM &ndash; 6:00 PM</span></div>
+      <div class="contact-line"><span class="k">Web</span><span class="v">www.ankglobal.co</span></div>
+    </div>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:38mm; display:grid; grid-template-columns:repeat(4,1fr);">
+    <div style="border-left:2px solid var(--red); padding:.5mm 0 .5mm 4mm; font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Tax</div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:.5mm 0 .5mm 4mm; font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Audit</div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:.5mm 0 .5mm 4mm; font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Accounting</div>
+    <div style="border-left:2px solid rgba(255,255,255,.18); padding:.5mm 0 .5mm 4mm; font:800 9.5pt 'Plus Jakarta Sans'; color:#fff">Advisory</div>
+  </div>
+  <div style="position:absolute; left:18mm; right:18mm; bottom:14mm; display:flex; justify-content:space-between; align-items:flex-end;">
+    <img src="../../frontend/public/images/brand/ank-logo-white.svg" style="height:12mm" alt="ANK Global">
+    <div class="note" style="color:#6F737E; text-align:right; max-width:90mm;">&copy; 2027 ANK Global. This profile is for general information only and is not tax or legal advice.</div>
+  </div>
+</section>
+
+</body>
+</html>
